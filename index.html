@@ -30,7 +30,66 @@
     button, input, select {
       font: inherit;
     }
+  </style>  </style>
+
+  <style>
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,15,40,.75);
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .popup-overlay.open {
+      display: flex;
+    }
+
+    .popup-window {
+      background: white;
+      color: #17243a;
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .popup-header h2 {
+      color: #092b63;
+    }
+
+    .popup-close {
+      background: #ffe9e9;
+      color: #a00000;
+      border: 0;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    body.popup-open {
+      overflow: hidden;
+    }
+
+    #compte, #panier, #parametres {
+      display: none;
+    }
   </style>
+</head>
 </head>
 
 <body>
@@ -1204,5 +1263,76 @@ afficherPanier();
 
 </script>
 
+<script>
+/* OUVERTURE DES FENÊTRES GLOBISHOP */
+
+function ouvrirFenetre(id, titre) {
+  const section = document.getElementById(id);
+
+  if (!section) return;
+
+  const overlay = document.createElement("div");
+  overlay.className = "popup-overlay open";
+  overlay.id = "popupOverlay";
+
+  const fenetre = document.createElement("div");
+  fenetre.className = "popup-window";
+
+  const entete = document.createElement("div");
+  entete.className = "popup-header";
+
+  const heading = document.createElement("h2");
+  heading.textContent = titre;
+
+  const fermer = document.createElement("button");
+  fermer.className = "popup-close";
+  fermer.type = "button";
+  fermer.textContent = "×";
+  fermer.setAttribute("aria-label", "Fermer");
+
+  entete.append(heading, fermer);
+
+  const contenu = document.createElement("div");
+  contenu.id = "popupContent";
+
+  fenetre.append(entete, contenu);
+  overlay.appendChild(fenetre);
+  document.body.appendChild(overlay);
+  document.body.classList.add("popup-open");
+
+  contenu.appendChild(section);
+  section.style.display = "block";
+
+  function fermerFenetre() {
+    document.body.appendChild(section);
+    section.style.display = "";
+    overlay.remove();
+    document.body.classList.remove("popup-open");
+  }
+
+  fermer.addEventListener("click", fermerFenetre);
+
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) {
+      fermerFenetre();
+    }
+  });
+}
+
+/* BOUTONS DU HAUT */
+
+document.getElementById("cartButton").onclick = function() {
+  ouvrirFenetre("panier", "🛒 Mon panier");
+};
+
+document.getElementById("accountButton").onclick = function() {
+  ouvrirFenetre("compte", "👤 Mon compte");
+};
+
+document.getElementById("settingsButton").onclick = function() {
+  ouvrirFenetre("parametres", "⚙️ Paramètres");
+};
+</script>
+  
 </body>
 </html>
