@@ -157,8 +157,14 @@
 <main id="accueil">
 
   <section class="hero" id="bienvenue">
-    <div class="hero-content">
-      <h1>Bienvenue sur GLOBISHOP</h1>
+  <a href="#produits" class="hero-cover-link">
+    <img
+      src="globishop-cover.png"
+      alt="Bienvenue sur GLOBISHOP"
+      class="hero-cover"
+    >
+  </a>
+  </section>
 
       <p>
         Achetez et vendez partout dans le monde.
@@ -1333,6 +1339,340 @@ document.getElementById("settingsButton").onclick = function() {
   ouvrirFenetre("parametres", "⚙️ Paramètres");
 };
 </script>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOBISHOP International</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #17243a;
+}
+
+header {
+  background: #082b55;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 27px;
+  letter-spacing: 2px;
+}
+
+header p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+  padding: 30px 18px;
+  background: linear-gradient(135deg, #06366d, #168bd0);
+  color: white;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 30px;
+  margin: 20px 0 12px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.hero-art {
+  margin: 25px auto;
+  max-width: 650px;
+  min-height: 220px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #b8e6ff, #ffffff);
+  color: #07366a;
+  padding: 18px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌍 GLOBISHOP</h1>
+  <p>INTERNATIONAL MARKETPLACE</p>
+</header>
+
+<main>
+<section class="hero">
+  <div style="font-size:55px;">🌍</div>
+
+  <h2>Bienvenue sur GLOBISHOP</h2>
+
+  <p>
+    Achetez et vendez partout dans le monde.
+    Découvrez des produits de vendeurs internationaux.
+  </p>
+
+  <div class="hero-art">
+    <div style="font-size:65px;">👩🏾‍💻</div>
+    <p><strong>Votre marché, sans frontières !</strong></p>
+    <div style="font-size:35px; margin-top:15px;">
+      ✈️ 🚚 🚢
+    </div>
+  </div>
+
+  <p>
+    Un marketplace international ouvert à tous les pays.
+  </p>
+
+  <a href="#categories" style="
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 24px;
+    background:#ffca28;
+    color:#082b55;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;">
+    Commencer maintenant →
+  </a>
+</section>
+<style>
+.hero-art {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+}
+
+.hero-art strong {
+  font-size: 20px;
+}
+
+.categories {
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.categories h2 {
+  color: #082b55;
+  margin-bottom: 20px;
+}
+
+.category-list {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 10px 3px 18px;
+}
+
+.category {
+  min-width: 125px;
+  padding: 18px 10px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  font-weight: bold;
+  color: #123b68;
+}
+
+.category span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.products {
+  padding: 25px 15px;
+}
+
+.products h2 {
+  text-align: center;
+  color: #082b55;
+  margin-bottom: 18px;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.product {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+</style>
+
+<section class="categories" id="categories">
+  <h2>Nos catégories</h2>
+  <div class="category-list">
+    <div class="category"><span>📚</span>Livres numériques</div>
+    <div class="category"><span>🎓</span>Formations</div>
+    <div class="category"><span>👕</span>Mode</div>
+    <div class="category"><span>📱</span>Électronique</div>
+    <div class="category"><span>🏡</span>Maison</div>
+    <div class="category"><span>🍎</span>Alimentation</div>
+    <div class="category"><span>💄</span>Beauté</div>
+    <div class="category"><span>⚽</span>Sports</div>
+    <div class="category"><span>🚗</span>Auto</div>
+    <div class="category"><span>🌱</span>Agriculture</div>
+  </div>
+</section>
   
+<section class="products" id="produits">
+  <h2>Produits disponibles</h2>
+
+  <div class="product-list">
+    <div class="product">
+      <div style="font-size:40px;">📘</div>
+      <h3>Le téléphone milliardaire</h3>
+      <p>Livre numérique</p>
+      <strong>3 500 FCFA</strong>
+    </div>
+
+    <div class="product">
+      <div style="font-size:40px;">📱</div>
+      <h3>Électronique</h3>
+      <p>Découvrez nos appareils</p>
+      <strong>Voir les produits</strong>
+    </div>
+
+    <div class="product">
+      <div style="font-size:40px;">👕</div>
+      <h3>Mode et vêtements</h3>
+      <p>Articles pour tous</p>
+      <strong>Voir les produits</strong>
+    </div>
+
+    <div class="product">
+      <div style="font-size:40px;">🎓</div>
+      <h3>Formations</h3>
+      <p>Apprenez de nouvelles compétences</p>
+      <strong>Voir les produits</strong>
+    </div>
+  </div>
+</section>
+
+<section style="
+  background:#e6f3ff;
+  text-align:center;
+  padding:25px 15px;
+  margin:15px;">
+  <h2>🌍 Un marché sans frontières</h2>
+  <p style="margin-top:10px;">
+    Ouvert à tous les pays, pour les achats et les ventes.
+  </p>
+</section>
+<section style="
+  padding:25px 15px;
+  background:white;
+  text-align:center;">
+  <h2 style="color:#082b55;">Nos avantages</h2>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;">
+
+    <div>
+      <div style="font-size:35px;">🌍</div>
+      <strong>Tous les pays</strong>
+      <p>Un marketplace international</p>
+    </div>
+
+    <div>
+      <div style="font-size:35px;">🔒</div>
+      <strong>Achats sécurisés</strong>
+      <p>Protection à développer</p>
+    </div>
+
+    <div>
+      <div style="font-size:35px;">🚚</div>
+      <strong>Livraison mondiale</strong>
+      <p>Selon les vendeurs et destinations</p>
+    </div>
+
+    <div>
+      <div style="font-size:35px;">💳</div>
+      <strong>Paiements</strong>
+      <p>Cartes et mobile money prévus</p>
+    </div>
+  </div>
+</section>
+
+<footer style="
+  background:#082b55;
+  color:white;
+  text-align:center;
+  padding:25px 12px;">
+  <h2>🌍 GLOBISHOP</h2>
+  <p style="margin-top:8px;">
+    Achetez et vendez dans le monde entier.
+  </p>
+  <p style="margin-top:12px;font-size:12px;">
+    © GLOBISHOP — Marketplace internationale
+  </p>
+</footer>
+  
+<style>
+@media (max-width: 600px) {
+  .hero {
+    min-height: 430px;
+    padding: 22px 12px;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .hero-art {
+    min-height: 190px;
+    padding: 12px;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category {
+    min-width: 115px;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 50px 25px;
+  }
+
+  .hero h2 {
+    font-size: 42px;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+</style>
+
+</main>
 </body>
+</html>
+  
+  
+  
+  
+  </body>
 </html>
