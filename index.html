@@ -1,457 +1,1207 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GLOBISHOP International</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#092b63">
+  <meta name="description" content="GLOBISHOP : marketplace internationale pour acheter et vendre des produits physiques et numériques.">
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#173253;background:#fff}
-header{background:#0753b9;color:white;padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:18px;font-weight:bold;display:flex;align-items:center;gap:7px}
-.logo small{display:block;font-size:12px;color:#ffdf24}
-.search{display:flex;flex:1;min-width:220px;gap:4px}
-.search input{min-width:0;flex:1;padding:10px;border:0;border-radius:5px}
-button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;font-weight:bold}
-.search button{background:#ffdc20;color:#07377b}
-.top-button{background:#07377b;color:white;border:1px solid #7da9e9;padding:8px}
-nav{display:flex;justify-content:space-around;gap:12px;padding:12px 5px;background:#fff;overflow-x:auto;white-space:nowrap}
-nav a{color:#15365e;text-decoration:none;font-size:13px;font-weight:bold}
-.selectors{display:flex;gap:10px;padding:8px 14px}
-select{padding:8px;border:1px solid #ddd;border-radius:6px;background:white}
-.hero{background:linear-gradient(110deg,#062e78,#0874e9);color:white;padding:30px 20px;min-height:250px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.hero h1{font-size:34px;margin:0 0 12px}
-.hero h1 span{color:#ffe229}
-.hero p{line-height:1.5}
-.hero-art{font-size:75px;text-align:center;min-width:120px}
-.hero-art small{display:block;font-size:25px}
-.hero-button{display:inline-block;background:#ffe229;color:#12336a;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px}
-main{padding:15px}
-.section-title{font-size:20px;color:#17365f;margin:20px 0 12px}
-.category-list{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px}
-.category{min-width:85px;border:1px solid #e5e9ef;border-radius:12px;padding:12px 7px;text-align:center;background:white;color:#173253;cursor:pointer}
-.category .emoji{font-size:25px;display:block;margin-bottom:8px}
-.category small{font-size:11px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
-.product{border:1px solid #e5e9ef;border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 7px #0000000d}
-.book-cover{width:125px;flex-shrink:0}
-.book-cover svg{width:100%;height:auto;display:block;border-radius:5px}
-.product-info{min-width:0}
-.product-info h3{font-size:17px;margin:8px 0}
-.price{font-size:25px;color:#0753b9;font-weight:bold;margin:12px 0}
-.primary{background:#0753b9;color:white}
-.secondary{background:#eaf1fb;color:#0753b9}
-.full{width:100%}
-.panel{margin:20px 0;padding:14px 0;border-bottom:1px solid #ddd}
-input,textarea{max-width:100%}
-.form-input{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;margin:6px 0 12px}
-footer{background:#062e78;color:white;padding:22px 15px;margin-top:25px}
-.footer-content{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer p{font-size:12px;line-height:1.5}
-.hidden{display:none!important}
-.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ddd}
-@media(max-width:500px){
- .hero{padding:25px 14px}
- .hero h1{font-size:29px}
- .hero-art{font-size:55px;min-width:90px}
- .product{align-items:flex-start}
- .book-cover{width:105px}
-}
-</style>
+  <title>GLOBISHOP — Marketplace internationale</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      color: #17243a;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">
-  <span>🌍</span>
-  <div>GLOBISHOP<small>International</small></div>
- </div>
+<header class="site-header">
+  <div class="top-header">
+    <a href="#accueil" class="logo">
+      <span class="logo-globe">🌍</span>
+      <span>
+        <strong>GLOBISHOP</strong>
+        <small>INTERNATIONAL</small>
+      </span>
+    </a>
 
- <div class="search">
-  <input id="searchInput" type="search" placeholder="Rechercher un produit...">
-  <button onclick="searchProducts()">Rechercher</button>
- </div>
+    <div class="header-actions">
+      <button type="button" id="cartButton">
+        🛒 Panier (<span id="cartCount">0</span>)
+      </button>
 
- <button class="top-button" onclick="showSection('cart')">🛒 Panier (<span id="cartCount">0</span>)</button>
- <button class="top-button" onclick="showSection('account')">👤 Compte</button>
- <button class="top-button" onclick="showSection('settings')">⚙️ Paramètres</button>
+      <button type="button" id="accountButton">
+        👤 Compte
+      </button>
+
+      <button type="button" id="settingsButton">
+        ⚙️ Paramètres
+      </button>
+    </div>
+  </div>
+
+  <div class="search-area">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Rechercher un produit..."
+      aria-label="Rechercher un produit"
+    >
+    <button type="button" id="searchButton">Rechercher</button>
+  </div>
+
+  <div class="preferences">
+    <select id="languageSelect" aria-label="Langue">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="pt">Português</option>
+      <option value="es">Español</option>
+    </select>
+
+    <select id="currencySelect" aria-label="Devise">
+      <option value="XOF">XOF — FCFA</option>
+      <option value="USD">USD — Dollar</option>
+      <option value="EUR">EUR — Euro</option>
+      <option value="GBP">GBP — Livre</option>
+    </select>
+  </div>
+
+  <nav class="main-nav">
+    <a href="#accueil">Accueil</a>
+    <a href="#categories">Catégories</a>
+    <a href="#produits">Produits</a>
+    <a href="#compte">Compte</a>
+    <a href="#apropos">À propos</a>
+  </nav>
 </header>
 
-<div class="selectors">
- <select id="language">
-  <option>🇫🇷 Français</option>
-  <option>🇬🇧 English</option>
-  <option>🇪🇸 Español</option>
-  <option>🇵🇹 Português</option>
- </select>
+<main id="accueil">
 
- <select id="currency">
-  <option value="XOF">XOF</option>
-  <option value="EUR">EUR</option>
-  <option value="USD">USD</option>
-  <option value="GHS">GHS</option>
-  <option value="NGN">NGN</option>
- </select>
-</div>
+  <section class="hero" id="bienvenue">
+    <div class="hero-content">
+      <h1>Bienvenue sur GLOBISHOP</h1>
 
-<nav>
- <a href="#home">⌂ Accueil</a>
- <a href="#categories">▦ Catégories</a>
- <a href="#products">◇ Produits</a>
- <a href="#account">👤 Compte</a>
- <a href="#about">ⓘ À propos</a>
-</nav>
+      <p>
+        Achetez et vendez partout dans le monde.
+        Découvrez des produits de vendeurs du monde entier.
+      </p>
 
-<section class="hero" id="home">
- <div>
-  <h1>Bienvenue sur<br><span>GLOBISHOP</span></h1>
-  <strong>Achetez et vendez partout dans le monde.</strong>
-  <p>Découvrez des produits de vendeurs du monde entier.</p>
-  <a class="hero-button" href="#products">🛒 Commencer maintenant →</a>
- </div>
- <div class="hero-art">
-  🌍
-  <small>📦 ✈️</small>
-  <small>🌐</small>
- </div>
-</section>
-</body>
-</html>
-<main>
+      <a href="#produits" class="hero-button">
+        🛒 Commencer maintenant
+      </a>
+    </div>
 
-<section id="categories">
- <h2 class="section-title">🌍 Nos catégories</h2>
- <p><small>Produits physiques et numériques autorisés. Faites défiler horizontalement pour tout voir.</small></p>
+    <div class="hero-art">
+      <img
+        id="globishopCover"
+        alt="GLOBISHOP International : une femme tenant un téléphone avec un globe terrestre"
+      >
+    </div>
+  </section>
+  
+<style>
+  .site-header {
+    background: #092b63;
+    color: white;
+    padding: 14px;
+  }
 
- <div class="category-list">
-  <div class="category" onclick="filterCategory('Tous')"><span class="emoji">🌍</span><small>Tous les produits</small></div>
-  <div class="category" onclick="filterCategory('Livres numériques')"><span class="emoji">📚</span><small>Livres numériques</small></div>
-  <div class="category" onclick="filterCategory('Formations')"><span class="emoji">🎓</span><small>Formations</small></div>
-  <div class="category" onclick="filterCategory('Mode et vêtements')"><span class="emoji">👕</span><small>Mode et vêtements</small></div>
-  <div class="category" onclick="filterCategory('Électronique')"><span class="emoji">📱</span><small>Électronique</small></div>
-  <div class="category" onclick="filterCategory('Maison et jardin')"><span class="emoji">🏠</span><small>Maison et jardin</small></div>
-  <div class="category" onclick="filterCategory('Alimentation')"><span class="emoji">🍎</span><small>Alimentation</small></div>
-  <div class="category" onclick="filterCategory('Beauté et soins')"><span class="emoji">💄</span><small>Beauté et soins</small></div>
-  <div class="category" onclick="filterCategory('Sports et loisirs')"><span class="emoji">⚽</span><small>Sports et loisirs</small></div>
-  <div class="category" onclick="filterCategory('Auto et transport')"><span class="emoji">🚗</span><small>Auto et transport</small></div>
-  <div class="category" onclick="filterCategory('Agriculture')"><span class="emoji">🌱</span><small>Agriculture</small></div>
-  <div class="category" onclick="filterCategory('Autres produits')"><span class="emoji">📦</span><small>Autres produits</small></div>
- </div>
-</section>
+  .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-<section id="products">
- <h2 class="section-title">🛍️ Produits disponibles</h2>
- <p id="resultCount"><small>Résultats : 1</small></p>
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: white;
+  }
 
- <div class="products" id="productList">
-  <article class="product" data-category="Livres numériques" data-name="Le téléphone milliardaire">
-   <div class="book-cover">
-    <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Couverture Le téléphone milliardaire">
-     <defs>
-      <linearGradient id="coverBlue" x1="0" y1="0" x2="1" y2="1">
-       <stop offset="0" stop-color="#071936"/>
-       <stop offset="1" stop-color="#123c80"/>
-      </linearGradient>
-      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-       <stop offset="0" stop-color="#fff1a0"/>
-       <stop offset=".5" stop-color="#e8b927"/>
-       <stop offset="1" stop-color="#a96c08"/>
-      </linearGradient>
-     </defs>
-     <rect width="300" height="420" rx="8" fill="url(#coverBlue)"/>
-     <rect x="8" y="8" width="284" height="404" rx="5" fill="none" stroke="#d7ad37" stroke-width="2"/>
-     <g fill="#f5d45a">
-      <circle cx="35" cy="45" r="3"/><circle cx="265" cy="70" r="3"/>
-      <circle cx="40" cy="330" r="3"/><circle cx="250" cy="300" r="3"/>
-      <circle cx="220" cy="35" r="2"/><circle cx="75" cy="270" r="2"/>
-     </g>
-     <text x="150" y="57" text-anchor="middle" fill="#ffe17b" font-size="22" font-weight="bold">LE TÉLÉPHONE</text>
-     <text x="150" y="91" text-anchor="middle" fill="white" font-size="27" font-weight="bold">MILLIARDAIRE</text>
-     <path d="M90 145 L115 113 L150 129 L185 113 L210 145 L190 162 L110 162 Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="3"/>
-     <path d="M110 139 L190 139 L184 155 L116 155 Z" fill="#f9d84d"/>
-     <rect x="96" y="160" width="108" height="180" rx="16" fill="url(#gold)" stroke="#ffe9a1" stroke-width="5"/>
-     <rect x="106" y="172" width="88" height="155" rx="8" fill="#071d43"/>
-     <path d="M150 205 L180 245 L150 284 L120 245 Z" fill="#0876d9" stroke="#f6d34c" stroke-width="4"/>
-     <path d="M150 225 L166 245 L150 265 L134 245 Z" fill="#f3c632"/>
-     <g fill="url(#gold)" stroke="#fff0a0" stroke-width="2">
-      <ellipse cx="70" cy="352" rx="28" ry="8"/>
-      <ellipse cx="70" cy="365" rx="25" ry="7"/>
-      <ellipse cx="230" cy="352" rx="28" ry="8"/>
-      <ellipse cx="230" cy="365" rx="25" ry="7"/>
-     </g>
-     <path d="M70 350 Q150 390 230 350" fill="none" stroke="#e5bb35" stroke-width="5"/>
-     <text x="150" y="397" text-anchor="middle" fill="white" font-size="15">Djawad M. K.</text>
-    </svg>
-   </div>
+  .logo-globe {
+    font-size: 38px;
+  }
 
-   <div class="product-info">
-    <span style="background:#0874df;color:white;padding:6px 10px;border-radius:20px;font-size:11px">📚 Livres numériques</span>
-    <h3>Le téléphone milliardaire</h3>
-    <p>Livre numérique.</p>
-    <div class="price">3 500 XOF</div>
-    <button class="primary full" onclick="addToCart('Le téléphone milliardaire',3500)">🛒 Ajouter au panier</button>
-   </div>
-  </article>
- </div>
-</section>
+  .logo strong {
+    display: block;
+    font-size: 22px;
+    color: #ffcf32;
+  }
 
-<section id="cart" class="panel">
- <h2 class="section-title">🛒 Mon panier</h2>
- <div id="cartItems">Votre panier est vide.</div>
- <h2 class="price">Total : <span id="cartTotal">0</span> XOF</h2>
- <button class="primary" onclick="checkout()">Passer la commande</button>
-</section>
+  .logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
 
-<section id="about" class="panel">
- <h2 class="section-title">🌐 À propos de GLOBISHOP</h2>
- <p>GLOBISHOP est une marketplace internationale destinée à faciliter les achats et les ventes de produits physiques et numériques autorisés partout dans le monde.</p>
-</section>
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
 
- </main>
- 
-<section id="account" class="panel">
- <h2 class="section-title">👤 Compte client / vendeur</h2>
+  .header-actions button {
+    border: 1px solid #ffffff55;
+    border-radius: 7px;
+    padding: 9px;
+    color: white;
+    background: #174582;
+    cursor: pointer;
+  }
 
- <div id="accountForm">
-  <p>Crée ton compte ou connecte-toi pour utiliser GLOBISHOP.</p>
+  .search-area {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0 12px;
+  }
 
-  <label>Nom complet</label>
-  <input class="form-input" id="userName" placeholder="Ton nom complet">
+  .search-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 0;
+    border-radius: 7px;
+  }
 
-  <label>Adresse e-mail</label>
-  <input class="form-input" id="userEmail" type="email" placeholder="exemple@email.com">
+  .search-area button,
+  .hero-button {
+    background: #ffcf32;
+    color: #092b63;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
 
-  <label>Mot de passe</label>
-  <input class="form-input" id="userPassword" type="password" placeholder="Mot de passe">
+  .preferences {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
 
-  <button class="primary full" onclick="registerUser()">Créer mon compte</button>
-  <br><br>
-  <button class="secondary full" onclick="loginUser()">Se connecter</button>
-  <p id="accountMessage"></p>
- </div>
+  .preferences select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 0;
+  }
 
- <div id="accountConnected" class="hidden">
-  <h3>Bienvenue !</h3>
-  <p id="connectedEmail"></p>
-  <button class="secondary" onclick="logoutUser()">Se déconnecter</button>
- </div>
-</section>
+  .main-nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    padding: 13px 0 2px;
+    border-top: 1px solid #ffffff33;
+  }
 
-<section id="settings" class="panel">
- <h2 class="section-title">⚙️ Paramètres</h2>
- <p><strong>GLOBISHOP International</strong></p>
- <p>Achats et ventes partout dans le monde.</p>
- <p id="settingsStatus">Statut : non connecté</p>
+  .main-nav a {
+    color: white;
+    font-weight: bold;
+  }
 
- <h3>Modes de paiement prévus</h3>
- <p>💳 Visa et Mastercard</p>
- <p>📱 Mixx by Yas et Moov Money</p>
- <p><small>Ces moyens de paiement sont affichés à titre indicatif. Les paiements ne sont pas encore activés.</small></p>
-</section>
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 35px 22px;
+    margin: 18px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #092b63, #1768a5);
+    color: white;
+  }
 
-<footer>
- <div class="footer-content">
-  <div>
-   <h3>🌍 GLOBISHOP</h3>
-   <p>Achetez et vendez dans le monde entier.</p>
-  </div>
-  <div>
-   <p>Accueil · Produits · Catégories</p>
-   <p>Compte · Paramètres · À propos</p>
-  </div>
- </div>
- <p>© 2026 GLOBISHOP — Marketplace internationale</p>
-</footer>
+  .hero-content {
+    flex: 1;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(25px, 5vw, 40px);
+    margin-bottom: 14px;
+  }
+
+  .hero-content p {
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+
+  .hero-button {
+    display: inline-block;
+  }
+
+  .hero-art {
+    flex: 1;
+    min-width: 0;
+    max-width: 520px;
+  }
+
+  #globishopCover {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  @media (max-width: 650px) {
+    .top-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .header-actions {
+      width: 100%;
+    }
+
+    .header-actions button {
+      flex: 1;
+      font-size: 12px;
+    }
+
+    .search-area {
+      flex-wrap: wrap;
+    }
+
+    .search-area input {
+      width: 100%;
+      flex-basis: 100%;
+    }
+
+    .main-nav {
+      gap: 15px;
+      font-size: 13px;
+    }
+
+    .hero {
+      flex-direction: column;
+      text-align: center;
+      margin: 10px;
+      padding: 25px 15px;
+    }
+
+    .hero-art {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+   </style>
+   
+  <section class="categories-section" id="categories">
+    <div class="section-heading">
+      <h2>🌍 Nos catégories</h2>
+      <p>Produits physiques et numériques autorisés</p>
+    </div>
+
+    <div class="category-list">
+      <button class="category-card active" data-category="Tous">
+        <span>🌐</span>
+        <strong>Tous les produits</strong>
+      </button>
+
+      <button class="category-card" data-category="Livres numériques">
+        <span>📚</span>
+        <strong>Livres numériques</strong>
+      </button>
+
+      <button class="category-card" data-category="Formations">
+        <span>🎓</span>
+        <strong>Formations</strong>
+      </button>
+
+      <button class="category-card" data-category="Mode et vêtements">
+        <span>👕</span>
+        <strong>Mode et vêtements</strong>
+      </button>
+
+      <button class="category-card" data-category="Électronique">
+        <span>📱</span>
+        <strong>Électronique</strong>
+      </button>
+
+      <button class="category-card" data-category="Maison et jardin">
+        <span>🏡</span>
+        <strong>Maison et jardin</strong>
+      </button>
+
+      <button class="category-card" data-category="Alimentation">
+        <span>🍎</span>
+        <strong>Alimentation</strong>
+      </button>
+
+      <button class="category-card" data-category="Beauté et soins">
+        <span>💄</span>
+        <strong>Beauté et soins</strong>
+      </button>
+
+      <button class="category-card" data-category="Sports et loisirs">
+        <span>⚽</span>
+        <strong>Sports et loisirs</strong>
+      </button>
+
+      <button class="category-card" data-category="Auto et transport">
+        <span>🚗</span>
+        <strong>Auto et transport</strong>
+      </button>
+
+      <button class="category-card" data-category="Agriculture">
+        <span>🌱</span>
+        <strong>Agriculture</strong>
+      </button>
+
+      <button class="category-card" data-category="Autres produits">
+        <span>📦</span>
+        <strong>Autres produits</strong>
+      </button>
+    </div>
+  </section>
+
+  <style>
+    .categories-section {
+      padding: 20px;
+      margin: 18px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      color: #092b63;
+      margin-bottom: 7px;
+    }
+
+    .section-heading p {
+      color: #65748b;
+      font-size: 14px;
+    }
+
+    .category-list {
+      display: flex;
+      gap: 13px;
+      overflow-x: auto;
+      padding: 5px 2px 14px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .category-card {
+      flex: 0 0 125px;
+      min-height: 115px;
+      border: 1px solid #dce4ef;
+      border-radius: 10px;
+      background: #f5f8fd;
+      color: #092b63;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 10px;
+      cursor: pointer;
+      scroll-snap-align: start;
+    }
+
+    .category-card span {
+      font-size: 30px;
+    }
+
+    .category-card strong {
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .category-card.active {
+      background: #092b63;
+      color: #ffcf32;
+      border-color: #092b63;
+    }
+  </style>
+  
+  <section class="products-section" id="produits">
+    <div class="section-heading">
+      <h2>🛍️ Catalogue des produits</h2>
+      <p>Découvrez les produits disponibles sur GLOBISHOP.</p>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+      <article class="product-card"
+        data-category="Livres numériques"
+        data-name="Le téléphone milliardaire">
+
+        <div class="product-image book-cover">
+          📘
+          <strong>LE TÉLÉPHONE<br>MILLIARDAIRE</strong>
+        </div>
+
+        <div class="product-info">
+          <span class="product-category">Livres numériques</span>
+          <h3>Le téléphone milliardaire</h3>
+          <p>Apprenez à développer vos revenus avec votre smartphone.</p>
+          <strong class="product-price">3 500 FCFA</strong>
+          <button class="add-cart-button"
+            data-id="livre-telephone"
+            data-name="Le téléphone milliardaire"
+            data-price="3500">
+            Ajouter au panier
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card"
+        data-category="Électronique"
+        data-name="Smartphone">
+
+        <div class="product-image">📱</div>
+
+        <div class="product-info">
+          <span class="product-category">Électronique</span>
+          <h3>Smartphone</h3>
+          <p>Un téléphone pour vos activités quotidiennes.</p>
+          <strong class="product-price">Prix à confirmer</strong>
+          <button class="add-cart-button"
+            data-id="smartphone"
+            data-name="Smartphone"
+            data-price="0">
+            Ajouter au panier
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card"
+        data-category="Mode et vêtements"
+        data-name="Vêtements">
+
+        <div class="product-image">👕</div>
+
+        <div class="product-info">
+          <span class="product-category">Mode et vêtements</span>
+          <h3>Vêtements</h3>
+          <p>Découvrez des articles de mode.</p>
+          <strong class="product-price">Prix à confirmer</strong>
+          <button class="add-cart-button"
+            data-id="vetements"
+            data-name="Vêtements"
+            data-price="0">
+            Ajouter au panier
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card"
+        data-category="Maison et jardin"
+        data-name="Maison et jardin">
+
+        <div class="product-image">🏡</div>
+
+        <div class="product-info">
+          <span class="product-category">Maison et jardin</span>
+          <h3>Maison et jardin</h3>
+          <p>Des articles utiles pour votre maison.</p>
+          <strong class="product-price">Prix à confirmer</strong>
+          <button class="add-cart-button"
+            data-id="maison-jardin"
+            data-name="Maison et jardin"
+            data-price="0">
+            Ajouter au panier
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card"
+        data-category="Alimentation"
+        data-name="Produits alimentaires">
+
+        <div class="product-image">🍎</div>
+
+        <div class="product-info">
+          <span class="product-category">Alimentation</span>
+          <h3>Produits alimentaires</h3>
+          <p>Fruits, légumes et autres produits autorisés.</p>
+          <strong class="product-price">Prix à confirmer</strong>
+          <button class="add-cart-button"
+            data-id="alimentation"
+            data-name="Produits alimentaires"
+            data-price="0">
+            Ajouter au panier
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card"
+        data-category="Formations"
+        data-name="Formations en ligne">
+
+        <div class="product-image">🎓</div>
+
+        <div class="product-info">
+          <span class="product-category">Formations</span>
+          <h3>Formations en ligne</h3>
+          <p>Développez vos compétences grâce au numérique.</p>
+          <strong class="product-price">Prix à confirmer</strong>
+          <button class="add-cart-button"
+            data-id="formations"
+            data-name="Formations en ligne"
+            data-price="0">
+            Ajouter au panier
+          </button>
+        </div>
+      </article>
+
+    </div>
+    <p id="noProducts" hidden>Aucun produit trouvé dans cette catégorie.</p>
+  </section>
+
+  <style>
+    .products-section {
+      padding: 20px;
+      margin: 18px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .product-image {
+      min-height: 145px;
+      background: #edf3fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 65px;
+      color: #092b63;
+      text-align: center;
+    }
+
+    .book-cover {
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px;
+      background: linear-gradient(140deg, #092b63, #1768a5);
+      color: #ffcf32;
+      font-size: 45px;
+    }
+
+    .book-cover strong {
+      font-size: 16px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .product-info {
+      padding: 13px;
+    }
+
+    .product-category {
+      color: #527095;
+      font-size: 11px;
+    }
+
+    .product-info h3 {
+      margin: 8px 0;
+      font-size: 16px;
+      color: #092b63;
+    }
+
+    .product-info p {
+      font-size: 13px;
+      color: #65748b;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .product-price {
+      display: block;
+      color: #0b8751;
+      margin-bottom: 12px;
+    }
+
+    .add-cart-button {
+      width: 100%;
+      padding: 10px 7px;
+      border: 0;
+      border-radius: 7px;
+      background: #092b63;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 650px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .product-image {
+        min-height: 115px;
+        font-size: 48px;
+      }
+
+      .product-info {
+        padding: 9px;
+      }
+
+      .product-info h3 {
+        font-size: 14px;
+      }
+    }
+     </style>
+     
+  <section class="account-section" id="compte">
+    <h2>👤 Mon compte GLOBISHOP</h2>
+    <p>Connectez-vous ou créez votre compte pour acheter et vendre.</p>
+
+    <form id="registerForm">
+      <label for="fullName">Nom complet</label>
+      <input id="fullName" type="text" placeholder="Votre nom complet" required>
+
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" placeholder="Votre adresse e-mail" required>
+
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" minlength="6"
+        placeholder="Au moins 6 caractères" required>
+
+      <label for="country">Pays</label>
+      <select id="country" required>
+        <option value="">Choisir votre pays</option>
+        <option value="Togo">🇹🇬 Togo</option>
+        <option value="Ghana">🇬🇭 Ghana</option>
+        <option value="Benin">🇧🇯 Bénin</option>
+        <option value="Nigeria">🇳🇬 Nigeria</option>
+        <option value="Sierra Leone">🇸🇱 Sierra Leone</option>
+        <option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option>
+        <option value="France">🇫🇷 France</option>
+        <option value="États-Unis">🇺🇸 États-Unis</option>
+      </select>
+
+      <button type="submit" class="primary-button">Créer mon compte</button>
+    </form>
+
+    <p id="accountMessage" role="status"></p>
+  </section>
+
+  <section class="cart-section" id="panier">
+    <h2>🛒 Mon panier</h2>
+    <div id="cartItems">Votre panier est vide.</div>
+    <p class="cart-total">Total : <strong id="cartTotal">0 FCFA</strong></p>
+    <button type="button" id="clearCartButton" class="secondary-button">
+      Vider le panier
+    </button>
+  </section>
+
+  <section class="settings-section" id="parametres">
+    <h2>⚙️ Paramètres</h2>
+
+    <div class="settings-item">
+      <strong>Langue</strong>
+      <p>Choisissez votre langue dans le menu en haut de page.</p>
+    </div>
+
+    <div class="settings-item">
+      <strong>Devise</strong>
+      <p>Choisissez votre devise dans le menu en haut de page.</p>
+    </div>
+
+    <div class="settings-item">
+      <strong>Mon compte</strong>
+      <p id="accountStatus">Vous n'êtes pas connecté.</p>
+      <button type="button" id="logoutButton" class="secondary-button">
+        Déconnexion
+      </button>
+    </div>
+
+    <div class="settings-item">
+      <strong>Moyens de paiement prévus</strong>
+      <p>Visa • Mastercard • Mixx by Yas • Moov Money</p>
+      <small>Les paiements en ligne ne sont pas encore activés.</small>
+    </div>
+  </section>
+
+  <section class="about-section" id="apropos">
+    <h2>🌍 À propos de GLOBISHOP</h2>
+    <p>
+      GLOBISHOP est une marketplace internationale destinée à rapprocher
+      acheteurs et vendeurs du monde entier.
+    </p>
+    <p>
+      Notre objectif est de faciliter la découverte et la vente de produits
+      physiques et numériques autorisés.
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    <p>© GLOBISHOP — Marketplace internationale</p>
+    <p>Achetez et vendez dans le monde entier.</p>
+  </footer>
+
+  <style>
+    .account-section,
+    .cart-section,
+    .settings-section,
+    .about-section {
+      background: white;
+      margin: 18px;
+      padding: 22px;
+      border-radius: 12px;
+    }
+
+    .account-section h2,
+    .cart-section h2,
+    .settings-section h2,
+    .about-section h2 {
+      color: #092b63;
+      margin-bottom: 12px;
+    }
+
+    #registerForm {
+      display: grid;
+      gap: 9px;
+      max-width: 450px;
+      margin-top: 18px;
+    }
+
+    #registerForm input,
+    #registerForm select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd6e4;
+      border-radius: 7px;
+      background: white;
+    }
+
+    .primary-button,
+    .secondary-button {
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .primary-button {
+      background: #092b63;
+      color: white;
+    }
+
+    .secondary-button {
+      background: #e8eef7;
+      color: #092b63;
+    }
+
+    .settings-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e5eaf1;
+    }
+
+    .settings-item p {
+      margin-top: 6px;
+      color: #65748b;
+    }
+
+    .settings-item small {
+      display: block;
+      margin-top: 6px;
+      color: #a15c00;
+    }
+
+    .cart-total {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e5eaf1;
+    }
+
+    .remove-cart-item {
+      border: 0;
+      border-radius: 5px;
+      padding: 6px 9px;
+      background: #ffe8e8;
+      color: #a00000;
+      cursor: pointer;
+    }
+
+    .site-footer {
+      background: #092b63;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 650px) {
+      .account-section,
+      .cart-section,
+      .settings-section,
+      .about-section {
+        margin: 10px;
+        padding: 16px;
+      }
+    }
+  </style>
+  
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
 <script>
-let cart = [];
-
-function showSection(id){
- const section = document.getElementById(id);
- if(section) section.scrollIntoView({behavior:"smooth"});
-}
-
-function addToCart(name,price){
- const found = cart.find(item => item.name === name);
- if(found){found.quantity++;}
- else{cart.push({name,price,quantity:1});}
- updateCart();
- alert("Produit ajouté au panier !");
-}
-
-function updateCart(){
- const container = document.getElementById("cartItems");
- const count = cart.reduce((sum,item)=>sum+item.quantity,0);
- const total = cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-
- document.getElementById("cartCount").textContent = count;
- document.getElementById("cartTotal").textContent = total.toLocaleString("fr-FR");
-
- if(cart.length === 0){
-  container.textContent = "Votre panier est vide.";
-  return;
- }
-
- container.innerHTML = "";
- cart.forEach((item,index)=>{
-  const line = document.createElement("div");
-  line.className = "cart-line";
-
-  const name = document.createElement("span");
-  name.textContent = item.name + " × " + item.quantity;
-
-  const price = document.createElement("strong");
-  price.textContent = (item.price*item.quantity).toLocaleString("fr-FR")+" XOF";
-
-  const remove = document.createElement("button");
-  remove.className = "secondary";
-  remove.textContent = "Retirer";
-  remove.onclick = ()=>{
-   cart.splice(index,1);
-   updateCart();
-  };
-
-  line.append(name,price,remove);
-  container.appendChild(line);
- });
-}
-
-function checkout(){
- if(cart.length === 0){
-  alert("Votre panier est vide.");
-  return;
- }
- alert("Votre panier est prêt. Le paiement en ligne n'est pas encore activé.");
-}
-
-function filterCategory(category){
- const products = document.querySelectorAll(".product");
- let visible = 0;
-
- products.forEach(product=>{
-  const match = category === "Tous" || product.dataset.category === category;
-  product.classList.toggle("hidden",!match);
-  if(match) visible++;
- });
-
- document.getElementById("resultCount").textContent = "Résultats : "+visible;
- document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
-
-function searchProducts(){
- const query = document.getElementById("searchInput").value.toLowerCase().trim();
- const products = document.querySelectorAll(".product");
- let visible = 0;
-
- products.forEach(product=>{
-  const match = product.dataset.name.toLowerCase().includes(query);
-  product.classList.toggle("hidden",!match);
-  if(match) visible++;
- });
-
- document.getElementById("resultCount").textContent = "Résultats : "+visible;
- document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
+/* 1. CONNEXION FIREBASE */
 
 const firebaseConfig = {
- apiKey: "AIzaSyDyxKhBsT2aFog1kAFAmcwMloQGnK6rz6Q",
- authDomain: "globishop-6c5d6.firebaseapp.com",
- projectId: "globishop-6c5d6",
- storageBucket: "globishop-6c5d6.firebasestorage.app",
- messagingSenderId: "904765784664",
- appId: "1:904765784664:web:d433dd7cd5a7159f1bc02d",
- measurementId: "G-VF4HY0R22H"
+  apiKey: "AIzaSyDyxKhBsT2aFog1kAFAmcwMloQGnK6rz6Q",
+  authDomain: "globishop-6c5d6.firebaseapp.com",
+  projectId: "globishop-6c5d6",
+  storageBucket: "globishop-6c5d6.firebasestorage.app",
+  messagingSenderId: "904765784664",
+  appId: "1:904765784664:web:d433dd7cd5a7159f1bc02d",
+  measurementId: "G-VF4HY0R22H"
 };
 
 let auth = null;
-let firebaseReady = false;
 
-import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")
-.then(async ({initializeApp})=>{
- const app = initializeApp(firebaseConfig);
- const authModule = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
- auth = authModule.getAuth(app);
- firebaseReady = true;
-
- authModule.onAuthStateChanged(auth,user=>{
-  const form = document.getElementById("accountForm");
-  const connected = document.getElementById("accountConnected");
-
-  if(user){
-   form.classList.add("hidden");
-   connected.classList.remove("hidden");
-   document.getElementById("connectedEmail").textContent = user.email;
-   document.getElementById("settingsStatus").textContent = "Statut : connecté";
-  }else{
-   form.classList.remove("hidden");
-   connected.classList.add("hidden");
-   document.getElementById("settingsStatus").textContent = "Statut : non connecté";
+try {
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
   }
- });
-})
-.catch(error=>{
- console.error("Firebase :",error);
- document.getElementById("accountMessage").textContent =
- "Connexion au service de compte impossible pour le moment.";
+
+  auth = firebase.auth();
+} catch (error) {
+  console.error("Firebase :", error);
+}
+
+/* 2. OUTILS */
+
+function afficherMessage(texte) {
+  alert(texte);
+}
+
+function allerA(id) {
+  const element = document.getElementById(id);
+
+  if (element) {
+    element.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+/* 3. NAVIGATION */
+
+document.getElementById("cartButton").addEventListener("click", () => {
+  allerA("panier");
 });
 
-async function registerUser(){
- const name = document.getElementById("userName").value.trim();
- const email = document.getElementById("userEmail").value.trim();
- const password = document.getElementById("userPassword").value;
+document.getElementById("accountButton").addEventListener("click", () => {
+  allerA("compte");
+});
 
- if(!name || !email || !password){
-  alert("Remplis tous les champs.");
-  return;
- }
- if(password.length < 6){
-  alert("Le mot de passe doit contenir au moins 6 caractères.");
-  return;
- }
- if(!firebaseReady){
-  alert("Le service de compte n'est pas encore prêt.");
-  return;
- }
+document.getElementById("settingsButton").addEventListener("click", () => {
+  allerA("parametres");
+});
 
- try{
-  const module = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-  await module.createUserWithEmailAndPassword(auth,email,password);
-  document.getElementById("accountMessage").textContent = "Compte créé avec succès.";
- }catch(error){
-  alert("Erreur : "+error.message);
- }
+/* 4. PANIER */
+
+let panier = [];
+
+function afficherPanier() {
+  const zone = document.getElementById("cartItems");
+  const totalZone = document.getElementById("cartTotal");
+  const compteur = document.getElementById("cartCount");
+
+  zone.innerHTML = "";
+
+  let total = 0;
+  let nombre = 0;
+
+  if (panier.length === 0) {
+    zone.textContent = "Votre panier est vide.";
+  }
+
+  panier.forEach((produit, index) => {
+    total += produit.prix * produit.quantite;
+    nombre += produit.quantite;
+
+    const ligne = document.createElement("div");
+    ligne.className = "cart-line";
+
+    const description = document.createElement("span");
+    description.textContent =
+      produit.nom + " × " + produit.quantite;
+
+    const prix = document.createElement("strong");
+    prix.textContent =
+      (produit.prix * produit.quantite).toLocaleString("fr-FR") +
+      " FCFA";
+
+    const retirer = document.createElement("button");
+    retirer.className = "remove-cart-item";
+    retirer.textContent = "Retirer";
+
+    retirer.addEventListener("click", () => {
+      panier.splice(index, 1);
+      afficherPanier();
+    });
+
+    ligne.append(description, prix, retirer);
+    zone.appendChild(ligne);
+  });
+
+  totalZone.textContent =
+    total.toLocaleString("fr-FR") + " FCFA";
+
+  compteur.textContent = nombre;
 }
 
-async function loginUser(){
- const email = document.getElementById("userEmail").value.trim();
- const password = document.getElementById("userPassword").value;
+document.querySelectorAll(".add-cart-button").forEach(button => {
+  button.addEventListener("click", () => {
+    const prix = Number(button.dataset.price);
 
- if(!email || !password){
-  alert("Entre ton e-mail et ton mot de passe.");
-  return;
- }
- if(!firebaseReady){
-  alert("Le service de compte n'est pas encore prêt.");
-  return;
- }
+    if (!prix || prix <= 0) {
+      afficherMessage(
+        "Le prix de ce produit doit être confirmé avant l'ajout au panier."
+      );
+      return;
+    }
 
- try{
-  const module = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-  await module.signInWithEmailAndPassword(auth,email,password);
- }catch(error){
-  alert("Erreur : "+error.message);
- }
+    const id = button.dataset.id;
+    const existant = panier.find(item => item.id === id);
+
+    if (existant) {
+      existant.quantite++;
+    } else {
+      panier.push({
+        id: id,
+        nom: button.dataset.name,
+        prix: prix,
+        quantite: 1
+      });
+    }
+
+    afficherPanier();
+    afficherMessage("Produit ajouté au panier !");
+  });
+});
+
+document.getElementById("clearCartButton")
+  .addEventListener("click", () => {
+    panier = [];
+    afficherPanier();
+  });
+
+/* 5. FILTRAGE DES CATÉGORIES */
+
+let categorieActive = "Tous";
+
+function filtrerProduits() {
+  const recherche = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const produits = document.querySelectorAll(".product-card");
+  let visibles = 0;
+
+  produits.forEach(produit => {
+    const categorie = produit.dataset.category;
+    const nom = produit.dataset.name.toLowerCase();
+
+    const bonneCategorie =
+      categorieActive === "Tous" ||
+      categorie === categorieActive;
+
+    const bonneRecherche =
+      nom.includes(recherche);
+
+    const afficher = bonneCategorie && bonneRecherche;
+
+    produit.style.display = afficher ? "" : "none";
+
+    if (afficher) visibles++;
+  });
+
+  document.getElementById("noProducts").hidden = visibles !== 0;
 }
 
-async function logoutUser(){
- if(!auth) return;
- const module = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
- await module.signOut(auth);
+document.querySelectorAll(".category-card").forEach(button => {
+  button.addEventListener("click", () => {
+    categorieActive = button.dataset.category;
+
+    document.querySelectorAll(".category-card").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    filtrerProduits();
+    allerA("produits");
+  });
+});
+
+/* 6. RECHERCHE */
+
+document.getElementById("searchButton")
+  .addEventListener("click", () => {
+    filtrerProduits();
+    allerA("produits");
+  });
+
+document.getElementById("searchInput")
+  .addEventListener("input", filtrerProduits);
+
+document.getElementById("searchInput")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      filtrerProduits();
+      allerA("produits");
+    }
+  });
+
+/* 7. INSCRIPTION FIREBASE */
+
+const formulaire = document.getElementById("registerForm");
+const messageCompte = document.getElementById("accountMessage");
+const statutCompte = document.getElementById("accountStatus");
+
+formulaire.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!auth) {
+    messageCompte.textContent =
+      "Connexion à Firebase impossible. Vérifiez votre configuration.";
+    return;
+  }
+
+  const nom = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const motDePasse = document.getElementById("password").value;
+  const pays = document.getElementById("country").value;
+
+  if (!nom || !email || !motDePasse || !pays) {
+    messageCompte.textContent =
+      "Veuillez remplir tous les champs.";
+    return;
+  }
+
+  const bouton = formulaire.querySelector('button[type="submit"]');
+  bouton.disabled = true;
+  bouton.textContent = "Inscription en cours...";
+
+  try {
+    const resultat = await auth.createUserWithEmailAndPassword(
+      email,
+      motDePasse
+    );
+
+    await resultat.user.updateProfile({
+      displayName: nom + " — " + pays
+    });
+
+    formulaire.hidden = true;
+
+    messageCompte.textContent =
+      "Votre compte GLOBISHOP a été créé avec succès !";
+
+    statutCompte.textContent = "Connecté : " + nom;
+
+  } catch (error) {
+    const erreurs = {
+      "auth/email-already-in-use":
+        "Cette adresse e-mail possède déjà un compte.",
+      "auth/weak-password":
+        "Le mot de passe doit contenir au moins 6 caractères.",
+      "auth/invalid-email":
+        "L'adresse e-mail n'est pas valide.",
+      "auth/network-request-failed":
+        "Problème de connexion Internet."
+    };
+
+    messageCompte.textContent =
+      erreurs[error.code] ||
+      "Erreur d'inscription : " + error.message;
+
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = "Créer mon compte";
+  }
+});
+
+/* 8. ÉTAT DU COMPTE ET DÉCONNEXION */
+
+if (auth) {
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      formulaire.hidden = true;
+
+      statutCompte.textContent =
+        "Connecté : " + (user.displayName || user.email);
+
+    } else {
+      formulaire.hidden = false;
+      statutCompte.textContent =
+        "Vous n'êtes pas connecté.";
+    }
+  });
 }
 
-updateCart();
+document.getElementById("logoutButton")
+  .addEventListener("click", async () => {
+    if (!auth) {
+      afficherMessage("Firebase n'est pas disponible.");
+      return;
+    }
+
+    try {
+      await auth.signOut();
+      afficherMessage("Vous êtes déconnecté.");
+    } catch (error) {
+      afficherMessage("Erreur lors de la déconnexion.");
+    }
+  });
+
+/* 9. INITIALISATION */
+
+afficherPanier();
+
 </script>
 
 </body>
