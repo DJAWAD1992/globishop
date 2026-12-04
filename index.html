@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,230 +7,79 @@
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:#09245b;
- background:#fff;
-}
-button,select,input{font:inherit}
-button{cursor:pointer}
-
-.header{
- background:linear-gradient(110deg,#00276d,#0755c8);
- color:white;
- padding:12px 20px;
-}
-.header-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:14px;
- flex-wrap:wrap;
-}
-.brand{
- display:flex;
- align-items:center;
- gap:10px;
- min-width:220px;
-}
-.brand-globe{font-size:48px}
-.brand-name{
- font-size:27px;
- font-weight:900;
- line-height:1.1;
-}
-.brand-name span{
- display:block;
- color:#ffeb00;
- font-size:22px;
-}
-.search{
- display:flex;
- flex:1;
- min-width:220px;
- max-width:450px;
-}
-.search input{
- width:100%;
- min-width:0;
- padding:15px;
- border:0;
- border-radius:9px 0 0 9px;
-}
-.search button{
- background:#075bea;
- color:white;
- border-radius:0 9px 9px 0;
- padding:12px 17px;
- font-weight:bold;
-}
-.header-actions{
- display:flex;
- align-items:center;
- gap:18px;
- flex-wrap:wrap;
-}
-.header-actions button{
- color:white;
- background:transparent;
- font-weight:bold;
- font-size:15px;
-}
-
-.nav{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- padding:12px 20px;
- flex-wrap:wrap;
- border-bottom:1px solid #dce3ef;
-}
-.nav a{
- text-decoration:none;
- color:#09245b;
- font-weight:bold;
- padding:8px;
-}
-.nav a:first-of-type{color:#075bea}
-.nav select{
- padding:10px;
- border:1px solid #ddd;
- border-radius:8px;
- background:white;
- color:#09245b;
-}
-
-.hero{
- min-height:390px;
- padding:35px 3%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- overflow:hidden;
- color:white;
- background:
- radial-gradient(circle at 75% 40%,#1688ff 0,#0756c5 32%,transparent 60%),
- linear-gradient(110deg,#00276d,#0868d8);
-}
-.hero-text{max-width:570px;position:relative;z-index:1}
-.hero h1{
- font-size:clamp(34px,6vw,65px);
- margin:0 0 12px;
- line-height:1.05;
-}
-.hero h1 span{color:#ffeb00}
-.hero h2{
- font-size:24px;
- margin:10px 0;
-}
-.hero p{
- font-size:21px;
- line-height:1.4;
-}
-.primary{
- background:#ffeb00;
- color:#101010;
- border-radius:40px;
- padding:17px 28px;
- font-size:19px;
- font-weight:900;
- border:0;
- margin-top:10px;
-}
-.hero-art{
- flex:1;
- min-width:230px;
- max-width:440px;
- min-height:280px;
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
-}
-.world{
- font-size:170px;
- filter:drop-shadow(0 0 20px #56caff);
-}
-.hero-person{
- position:absolute;
- right:10px;
- bottom:5px;
- font-size:100px;
-}
-.hero-phone{
- position:absolute;
- left:5px;
- bottom:25px;
- background:#071d4a;
- border:5px solid #d9e8ff;
- color:#ffeb00;
- border-radius:15px;
- padding:14px 8px;
- font-weight:bold;
- text-align:center;
- font-size:14px;
- transform:rotate(-5deg);
-}
-.hero-box{
- position:absolute;
- right:0;
- top:10px;
- font-size:55px;
-}
-
-@media(max-width:650px){
- .header{padding:12px}
- .brand-name{font-size:22px}
- .brand-name span{font-size:18px}
- .brand-globe{font-size:39px}
- .header-actions{width:100%;justify-content:space-between}
- .header-actions button{font-size:13px}
- .nav{padding:9px;justify-content:center}
- .nav a{font-size:13px;padding:5px}
- .hero{min-height:360px;padding:28px 18px}
- .hero h1{font-size:37px}
- .hero h2{font-size:19px}
- .hero p{font-size:17px}
- .hero-art{min-width:125px;max-width:150px}
- .world{font-size:105px}
- .hero-person{font-size:60px}
- .hero-phone{font-size:9px;padding:8px 4px}
- .hero-box{font-size:30px}
- .primary{font-size:15px;padding:14px 19px}
+body{margin:0;font-family:Arial,sans-serif;color:#173253;background:#fff}
+header{background:#0753b9;color:white;padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:18px;font-weight:bold;display:flex;align-items:center;gap:7px}
+.logo small{display:block;font-size:12px;color:#ffdf24}
+.search{display:flex;flex:1;min-width:220px;gap:4px}
+.search input{min-width:0;flex:1;padding:10px;border:0;border-radius:5px}
+button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;font-weight:bold}
+.search button{background:#ffdc20;color:#07377b}
+.top-button{background:#07377b;color:white;border:1px solid #7da9e9;padding:8px}
+nav{display:flex;justify-content:space-around;gap:12px;padding:12px 5px;background:#fff;overflow-x:auto;white-space:nowrap}
+nav a{color:#15365e;text-decoration:none;font-size:13px;font-weight:bold}
+.selectors{display:flex;gap:10px;padding:8px 14px}
+select{padding:8px;border:1px solid #ddd;border-radius:6px;background:white}
+.hero{background:linear-gradient(110deg,#062e78,#0874e9);color:white;padding:30px 20px;min-height:250px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero h1 span{color:#ffe229}
+.hero p{line-height:1.5}
+.hero-art{font-size:75px;text-align:center;min-width:120px}
+.hero-art small{display:block;font-size:25px}
+.hero-button{display:inline-block;background:#ffe229;color:#12336a;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px}
+main{padding:15px}
+.section-title{font-size:20px;color:#17365f;margin:20px 0 12px}
+.category-list{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px}
+.category{min-width:85px;border:1px solid #e5e9ef;border-radius:12px;padding:12px 7px;text-align:center;background:white;color:#173253;cursor:pointer}
+.category .emoji{font-size:25px;display:block;margin-bottom:8px}
+.category small{font-size:11px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.product{border:1px solid #e5e9ef;border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 7px #0000000d}
+.book-cover{width:125px;flex-shrink:0}
+.book-cover svg{width:100%;height:auto;display:block;border-radius:5px}
+.product-info{min-width:0}
+.product-info h3{font-size:17px;margin:8px 0}
+.price{font-size:25px;color:#0753b9;font-weight:bold;margin:12px 0}
+.primary{background:#0753b9;color:white}
+.secondary{background:#eaf1fb;color:#0753b9}
+.full{width:100%}
+.panel{margin:20px 0;padding:14px 0;border-bottom:1px solid #ddd}
+input,textarea{max-width:100%}
+.form-input{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;margin:6px 0 12px}
+footer{background:#062e78;color:white;padding:22px 15px;margin-top:25px}
+.footer-content{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer p{font-size:12px;line-height:1.5}
+.hidden{display:none!important}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ddd}
+@media(max-width:500px){
+ .hero{padding:25px 14px}
+ .hero h1{font-size:29px}
+ .hero-art{font-size:55px;min-width:90px}
+ .product{align-items:flex-start}
+ .book-cover{width:105px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
- <div class="header-top">
-  <div class="brand">
-   <div class="brand-globe">🌍</div>
-   <div class="brand-name">
-    GLOBISHOP
-    <span>International</span>
-   </div>
-  </div>
-
-  <div class="search">
-   <input id="searchInput" placeholder="Rechercher un produit...">
-   <button onclick="searchProducts()">Rechercher</button>
-  </div>
-
-  <div class="header-actions">
-   <button onclick="goTo('cart')">🛒 Panier (<span id="cartCount">0</span>)</button>
-   <button onclick="goTo('account')">👤 Compte</button>
-   <button onclick="goTo('settings')">⚙️ Paramètres</button>
-  </div>
+<header>
+ <div class="logo">
+  <span>🌍</span>
+  <div>GLOBISHOP<small>International</small></div>
  </div>
+
+ <div class="search">
+  <input id="searchInput" type="search" placeholder="Rechercher un produit...">
+  <button onclick="searchProducts()">Rechercher</button>
+ </div>
+
+ <button class="top-button" onclick="showSection('cart')">🛒 Panier (<span id="cartCount">0</span>)</button>
+ <button class="top-button" onclick="showSection('account')">👤 Compte</button>
+ <button class="top-button" onclick="showSection('settings')">⚙️ Paramètres</button>
 </header>
 
-<nav class="nav">
+<div class="selectors">
  <select id="language">
   <option>🇫🇷 Français</option>
   <option>🇬🇧 English</option>
@@ -241,12 +89,14 @@ button{cursor:pointer}
 
  <select id="currency">
   <option value="XOF">XOF</option>
-  <option value="USD">USD</option>
   <option value="EUR">EUR</option>
+  <option value="USD">USD</option>
   <option value="GHS">GHS</option>
   <option value="NGN">NGN</option>
  </select>
+</div>
 
+<nav>
  <a href="#home">⌂ Accueil</a>
  <a href="#categories">▦ Catégories</a>
  <a href="#products">◇ Produits</a>
@@ -255,372 +105,255 @@ button{cursor:pointer}
 </nav>
 
 <section class="hero" id="home">
- <div class="hero-text">
+ <div>
   <h1>Bienvenue sur<br><span>GLOBISHOP</span></h1>
-  <h2>Achetez et vendez partout dans le monde.</h2>
+  <strong>Achetez et vendez partout dans le monde.</strong>
   <p>Découvrez des produits de vendeurs du monde entier.</p>
-  <button class="primary" onclick="goTo('products')">
-   🛒 Commencer maintenant →
-  </button>
+  <a class="hero-button" href="#products">🛒 Commencer maintenant →</a>
  </div>
-
  <div class="hero-art">
-  <div class="world">🌍</div>
-  <div class="hero-person">👩🏾</div>
-  <div class="hero-phone">🌍<br>GLOBISHOP</div>
-  <div class="hero-box">📦✈️</div>
+  🌍
+  <small>📦 ✈️</small>
+  <small>🌐</small>
  </div>
 </section>
 </body>
 </html>
-<style>
-.section{
- padding:22px 20px;
-}
-.section-title{
- display:flex;
- align-items:center;
- gap:10px;
- font-size:27px;
- margin:0 0 10px;
-}
-.section-description{
- margin:8px 0 15px;
- font-size:16px;
-}
-.category-list{
- display:flex;
- gap:7px;
- overflow-x:auto;
- padding:10px 2px 17px;
- scrollbar-width:thin;
-}
-.category{
- flex:0 0 83px;
- min-height:115px;
- border:1px solid #dce3ef;
- border-radius:13px;
- background:white;
- color:#09245b;
- padding:10px 5px;
- text-align:center;
- font-size:13px;
-}
-.category .emoji{
- display:block;
- font-size:35px;
- margin-bottom:8px;
-}
-.category:hover{
- border-color:#075bea;
- background:#f0f6ff;
-}
-.products{
- display:flex;
- flex-wrap:wrap;
- gap:15px;
-}
-.product{
- width:100%;
- max-width:680px;
- display:flex;
- align-items:center;
- gap:22px;
- padding:12px;
- border:1px solid #e0e7f1;
- border-radius:13px;
- box-shadow:0 2px 7px #00000012;
-}
-.book-cover{
- width:235px;
- height:330px;
- flex-shrink:0;
- object-fit:cover;
- border-radius:5px;
- background:linear-gradient(145deg,#07152e,#122b58);
- box-shadow:0 3px 9px #0004;
-}
-.product-info{flex:1}
-.tag{
- display:inline-block;
- background:#0870ed;
- color:white;
- padding:9px 15px;
- border-radius:25px;
- font-weight:bold;
-}
-.product-info h3{
- font-size:25px;
- margin:15px 0 8px;
-}
-.product-info p{font-size:19px}
-.price{
- font-size:38px;
- color:#075bea;
- font-weight:900;
- margin:18px 0;
-}
-.add{
- width:100%;
- max-width:340px;
- padding:17px 20px;
- border:0;
- border-radius:35px;
- background:linear-gradient(90deg,#075bea,#0643c4);
- color:white;
- font-size:18px;
- font-weight:bold;
-}
-.cart-box{
- border-top:1px solid #ddd;
- margin-top:20px;
- padding-top:15px;
-}
-.languages{
- padding:22px 20px;
- font-size:18px;
- text-decoration:underline;
- cursor:pointer;
-}
-.footer{
- background:#032b70;
- color:white;
- padding:28px 20px;
- margin-top:20px;
-}
-.footer-content{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- flex-wrap:wrap;
-}
-.footer-brand{
- display:flex;
- align-items:center;
- gap:10px;
- font-size:25px;
- font-weight:bold;
-}
-.footer-brand span{
- color:#ffeb00;
- display:block;
- font-size:19px;
-}
-.social{font-size:25px}
-@media(max-width:600px){
- .section{padding:20px 15px}
- .section-title{font-size:23px}
- .product{gap:12px}
- .book-cover{width:42%;height:235px}
- .product-info h3{font-size:19px}
- .product-info p{font-size:15px}
- .price{font-size:25px}
- .tag{font-size:12px;padding:7px 10px}
- .add{font-size:14px;padding:13px 8px}
-}
-</style>
-
 <main>
-<section class="section" id="categories">
+
+<section id="categories">
  <h2 class="section-title">🌍 Nos catégories</h2>
- <p class="section-description">
-  <strong>Produits physiques et numériques</strong> autorisés.
-  Faites défiler horizontalement pour tout voir.
- </p>
+ <p><small>Produits physiques et numériques autorisés. Faites défiler horizontalement pour tout voir.</small></p>
 
  <div class="category-list">
-  <button class="category" onclick="filterCategory('all')">
-   <span class="emoji">🌍</span>Tous les produits
-  </button>
-  <button class="category" onclick="filterCategory('Livres numériques')">
-   <span class="emoji">📚</span>Livres numériques
-  </button>
-  <button class="category" onclick="filterCategory('Formations')">
-   <span class="emoji">🎓</span>Formations
-  </button>
-  <button class="category" onclick="filterCategory('Mode et vêtements')">
-   <span class="emoji">👕</span>Mode et vêtements
-  </button>
-  <button class="category" onclick="filterCategory('Électronique')">
-   <span class="emoji">📱</span>Électronique
-  </button>
-  <button class="category" onclick="filterCategory('Maison et jardin')">
-   <span class="emoji">🏠</span>Maison et jardin
-  </button>
-  <button class="category" onclick="filterCategory('Alimentation')">
-   <span class="emoji">🍎</span>Alimentation
-  </button>
-  <button class="category" onclick="filterCategory('Beauté et soins')">
-   <span class="emoji">💄</span>Beauté et soins
-  </button>
-  <button class="category" onclick="filterCategory('Sports et loisirs')">
-   <span class="emoji">⚽</span>Sports et loisirs
-  </button>
-  <button class="category" onclick="filterCategory('Auto et transport')">
-   <span class="emoji">🚗</span>Auto et transport
-  </button>
-  <button class="category" onclick="filterCategory('Agriculture')">
-   <span class="emoji">🌱</span>Agriculture
-  </button>
-  <button class="category" onclick="filterCategory('Autres produits')">
-   <span class="emoji">🛍️</span>Autres produits
-  </button>
+  <div class="category" onclick="filterCategory('Tous')"><span class="emoji">🌍</span><small>Tous les produits</small></div>
+  <div class="category" onclick="filterCategory('Livres numériques')"><span class="emoji">📚</span><small>Livres numériques</small></div>
+  <div class="category" onclick="filterCategory('Formations')"><span class="emoji">🎓</span><small>Formations</small></div>
+  <div class="category" onclick="filterCategory('Mode et vêtements')"><span class="emoji">👕</span><small>Mode et vêtements</small></div>
+  <div class="category" onclick="filterCategory('Électronique')"><span class="emoji">📱</span><small>Électronique</small></div>
+  <div class="category" onclick="filterCategory('Maison et jardin')"><span class="emoji">🏠</span><small>Maison et jardin</small></div>
+  <div class="category" onclick="filterCategory('Alimentation')"><span class="emoji">🍎</span><small>Alimentation</small></div>
+  <div class="category" onclick="filterCategory('Beauté et soins')"><span class="emoji">💄</span><small>Beauté et soins</small></div>
+  <div class="category" onclick="filterCategory('Sports et loisirs')"><span class="emoji">⚽</span><small>Sports et loisirs</small></div>
+  <div class="category" onclick="filterCategory('Auto et transport')"><span class="emoji">🚗</span><small>Auto et transport</small></div>
+  <div class="category" onclick="filterCategory('Agriculture')"><span class="emoji">🌱</span><small>Agriculture</small></div>
+  <div class="category" onclick="filterCategory('Autres produits')"><span class="emoji">📦</span><small>Autres produits</small></div>
  </div>
 </section>
 
-<section class="section" id="products">
+<section id="products">
  <h2 class="section-title">🛍️ Produits disponibles</h2>
- <p>Résultats : <strong id="resultCount">1</strong></p>
+ <p id="resultCount"><small>Résultats : 1</small></p>
 
  <div class="products" id="productList">
-  <article class="product" data-category="Livres numériques">
-   <svg class="book-cover" viewBox="0 0 300 420"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img" aria-label="Couverture Le téléphone milliardaire">
-    <defs>
-     <linearGradient id="coverbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#06142e"/>
-      <stop offset=".55" stop-color="#102d63"/>
-      <stop offset="1" stop-color="#020817"/>
-     </linearGradient>
-     <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff5a5"/>
-      <stop offset=".5" stop-color="#f4bd32"/>
-      <stop offset="1" stop-color="#a96b08"/>
-     </linearGradient>
-    </defs>
-    <rect width="300" height="420" fill="url(#coverbg)"/>
-    <path d="M0 20L300 0M0 400L300 350" stroke="#d99c24" opacity=".4" stroke-width="3"/>
-    <g fill="#f6bd38" opacity=".8">
-     <circle cx="25" cy="155" r="3"/>
-     <circle cx="270" cy="145" r="3"/>
-     <circle cx="42" cy="270" r="3"/>
-     <circle cx="258" cy="300" r="4"/>
-    </g>
-    <text x="150" y="62" fill="#ffdb58" font-size="25"
-          font-weight="bold" text-anchor="middle">LE TÉLÉPHONE</text>
-    <text x="150" y="98" fill="white" font-size="29"
-          font-weight="bold" text-anchor="middle">MILLIARDAIRE</text>
-    <path d="M78 190Q150 110 222 190" fill="none"
-          stroke="url(#gold)" stroke-width="9"/>
-    <path d="M78 184L64 155L103 166L120 139L150 162L180 139L197 166L236 155L222 184Z"
-          fill="url(#gold)" stroke="#ffef9b" stroke-width="3"/>
-    <g fill="#fff1a1">
-     <circle cx="150" cy="153" r="5"/>
-     <circle cx="103" cy="163" r="4"/>
-     <circle cx="197" cy="163" r="4"/>
-    </g>
-    <rect x="104" y="184" width="92" height="164" rx="14"
-          fill="#050b19" stroke="url(#gold)" stroke-width="6"/>
-    <rect x="112" y="198" width="76" height="132" rx="5"
-          fill="#0754b9"/>
-    <circle cx="150" cy="265" r="33" fill="#0d9dff" opacity=".5"/>
-    <path d="M150 228L166 260L150 280L134 260Z" fill="url(#gold)"/>
-    <path d="M20 355Q150 310 280 355" fill="none"
-          stroke="url(#gold)" stroke-width="5"/>
-    <g fill="url(#gold)">
-     <ellipse cx="45" cy="365" rx="22" ry="8"/>
-     <ellipse cx="45" cy="354" rx="22" ry="8"/>
-     <ellipse cx="45" cy="343" rx="22" ry="8"/>
-     <ellipse cx="255" cy="365" rx="22" ry="8"/>
-     <ellipse cx="255" cy="354" rx="22" ry="8"/>
-     <ellipse cx="255" cy="343" rx="22" ry="8"/>
-    </g>
-    <text x="150" y="397" fill="white" font-size="17"
-          font-weight="bold" text-anchor="middle">Djawad M. K.</text>
-   </svg>
+  <article class="product" data-category="Livres numériques" data-name="Le téléphone milliardaire">
+   <div class="book-cover">
+    <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Couverture Le téléphone milliardaire">
+     <defs>
+      <linearGradient id="coverBlue" x1="0" y1="0" x2="1" y2="1">
+       <stop offset="0" stop-color="#071936"/>
+       <stop offset="1" stop-color="#123c80"/>
+      </linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+       <stop offset="0" stop-color="#fff1a0"/>
+       <stop offset=".5" stop-color="#e8b927"/>
+       <stop offset="1" stop-color="#a96c08"/>
+      </linearGradient>
+     </defs>
+     <rect width="300" height="420" rx="8" fill="url(#coverBlue)"/>
+     <rect x="8" y="8" width="284" height="404" rx="5" fill="none" stroke="#d7ad37" stroke-width="2"/>
+     <g fill="#f5d45a">
+      <circle cx="35" cy="45" r="3"/><circle cx="265" cy="70" r="3"/>
+      <circle cx="40" cy="330" r="3"/><circle cx="250" cy="300" r="3"/>
+      <circle cx="220" cy="35" r="2"/><circle cx="75" cy="270" r="2"/>
+     </g>
+     <text x="150" y="57" text-anchor="middle" fill="#ffe17b" font-size="22" font-weight="bold">LE TÉLÉPHONE</text>
+     <text x="150" y="91" text-anchor="middle" fill="white" font-size="27" font-weight="bold">MILLIARDAIRE</text>
+     <path d="M90 145 L115 113 L150 129 L185 113 L210 145 L190 162 L110 162 Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="3"/>
+     <path d="M110 139 L190 139 L184 155 L116 155 Z" fill="#f9d84d"/>
+     <rect x="96" y="160" width="108" height="180" rx="16" fill="url(#gold)" stroke="#ffe9a1" stroke-width="5"/>
+     <rect x="106" y="172" width="88" height="155" rx="8" fill="#071d43"/>
+     <path d="M150 205 L180 245 L150 284 L120 245 Z" fill="#0876d9" stroke="#f6d34c" stroke-width="4"/>
+     <path d="M150 225 L166 245 L150 265 L134 245 Z" fill="#f3c632"/>
+     <g fill="url(#gold)" stroke="#fff0a0" stroke-width="2">
+      <ellipse cx="70" cy="352" rx="28" ry="8"/>
+      <ellipse cx="70" cy="365" rx="25" ry="7"/>
+      <ellipse cx="230" cy="352" rx="28" ry="8"/>
+      <ellipse cx="230" cy="365" rx="25" ry="7"/>
+     </g>
+     <path d="M70 350 Q150 390 230 350" fill="none" stroke="#e5bb35" stroke-width="5"/>
+     <text x="150" y="397" text-anchor="middle" fill="white" font-size="15">Djawad M. K.</text>
+    </svg>
+   </div>
 
    <div class="product-info">
-    <span class="tag">📚 Livres numériques</span>
+    <span style="background:#0874df;color:white;padding:6px 10px;border-radius:20px;font-size:11px">📚 Livres numériques</span>
     <h3>Le téléphone milliardaire</h3>
     <p>Livre numérique.</p>
     <div class="price">3 500 XOF</div>
-    <button class="add" onclick="addToCart()">
-     🛒 Ajouter au panier
-    </button>
+    <button class="primary full" onclick="addToCart('Le téléphone milliardaire',3500)">🛒 Ajouter au panier</button>
    </div>
   </article>
  </div>
 </section>
 
-<section class="section" id="cart">
+<section id="cart" class="panel">
  <h2 class="section-title">🛒 Mon panier</h2>
- <div class="cart-box" id="cartItems">Votre panier est vide.</div>
- <p class="price">Total : <span id="cartTotal">0</span> XOF</p>
- <button class="add" onclick="checkout()">Passer la commande</button>
+ <div id="cartItems">Votre panier est vide.</div>
+ <h2 class="price">Total : <span id="cartTotal">0</span> XOF</h2>
+ <button class="primary" onclick="checkout()">Passer la commande</button>
 </section>
 
-<div class="languages" onclick="toggleLanguages()">
- 🌐 Autres langues ⌄
- <div id="languageList" hidden>
-  Français • English • Español • Português
- </div>
-</div>
+<section id="about" class="panel">
+ <h2 class="section-title">🌐 À propos de GLOBISHOP</h2>
+ <p>GLOBISHOP est une marketplace internationale destinée à faciliter les achats et les ventes de produits physiques et numériques autorisés partout dans le monde.</p>
+</section>
 
-<footer class="footer" id="about">
- <div class="footer-content">
-  <div class="footer-brand">
-   🌍
-   <div>GLOBISHOP<span>International</span></div>
-  </div>
-  <div>
-   © GLOBISHOP — Marketplace internationale
-   <p>Achetez et vendez dans le monde entier.</p>
-  </div>
-  <div class="social">🌐 📘 ▶️ 🟢 ✈️ ✉️</div>
- </div>
-</footer>
  </main>
  
-<section class="section" id="account">
+<section id="account" class="panel">
  <h2 class="section-title">👤 Compte client / vendeur</h2>
- <p>Connectez-vous ou créez votre compte GLOBISHOP.</p>
 
- <label for="email">Adresse e-mail</label>
- <input id="email" type="email" placeholder="exemple@email.com"
- style="display:block;width:100%;max-width:400px;padding:13px;margin:10px 0">
+ <div id="accountForm">
+  <p>Crée ton compte ou connecte-toi pour utiliser GLOBISHOP.</p>
 
- <label for="password">Mot de passe</label>
- <input id="password" type="password" minlength="6"
- placeholder="6 caractères minimum"
- style="display:block;width:100%;max-width:400px;padding:13px;margin:10px 0">
+  <label>Nom complet</label>
+  <input class="form-input" id="userName" placeholder="Ton nom complet">
 
- <button class="add" onclick="registerAccount()">Créer un compte</button>
- <button class="add" style="margin-top:10px"
- onclick="loginAccount()">Se connecter</button>
- <p id="accountStatus"></p>
+  <label>Adresse e-mail</label>
+  <input class="form-input" id="userEmail" type="email" placeholder="exemple@email.com">
+
+  <label>Mot de passe</label>
+  <input class="form-input" id="userPassword" type="password" placeholder="Mot de passe">
+
+  <button class="primary full" onclick="registerUser()">Créer mon compte</button>
+  <br><br>
+  <button class="secondary full" onclick="loginUser()">Se connecter</button>
+  <p id="accountMessage"></p>
+ </div>
+
+ <div id="accountConnected" class="hidden">
+  <h3>Bienvenue !</h3>
+  <p id="connectedEmail"></p>
+  <button class="secondary" onclick="logoutUser()">Se déconnecter</button>
+ </div>
 </section>
 
-<section class="section" id="settings">
+<section id="settings" class="panel">
  <h2 class="section-title">⚙️ Paramètres</h2>
- <p>Mon compte</p>
- <p>Mes commandes</p>
- <p>Modes de paiement</p>
- <p>À propos de GLOBISHOP</p>
- <button class="add" onclick="logoutAccount()">Déconnexion</button>
+ <p><strong>GLOBISHOP International</strong></p>
+ <p>Achats et ventes partout dans le monde.</p>
+ <p id="settingsStatus">Statut : non connecté</p>
+
+ <h3>Modes de paiement prévus</h3>
+ <p>💳 Visa et Mastercard</p>
+ <p>📱 Mixx by Yas et Moov Money</p>
+ <p><small>Ces moyens de paiement sont affichés à titre indicatif. Les paiements ne sont pas encore activés.</small></p>
 </section>
 
-<script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<footer>
+ <div class="footer-content">
+  <div>
+   <h3>🌍 GLOBISHOP</h3>
+   <p>Achetez et vendez dans le monde entier.</p>
+  </div>
+  <div>
+   <p>Accueil · Produits · Catégories</p>
+   <p>Compte · Paramètres · À propos</p>
+  </div>
+ </div>
+ <p>© 2026 GLOBISHOP — Marketplace internationale</p>
+</footer>
 
-import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+<script>
+let cart = [];
 
-import {
- getFirestore,
- collection,
- addDoc,
- serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+function showSection(id){
+ const section = document.getElementById(id);
+ if(section) section.scrollIntoView({behavior:"smooth"});
+}
+
+function addToCart(name,price){
+ const found = cart.find(item => item.name === name);
+ if(found){found.quantity++;}
+ else{cart.push({name,price,quantity:1});}
+ updateCart();
+ alert("Produit ajouté au panier !");
+}
+
+function updateCart(){
+ const container = document.getElementById("cartItems");
+ const count = cart.reduce((sum,item)=>sum+item.quantity,0);
+ const total = cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+
+ document.getElementById("cartCount").textContent = count;
+ document.getElementById("cartTotal").textContent = total.toLocaleString("fr-FR");
+
+ if(cart.length === 0){
+  container.textContent = "Votre panier est vide.";
+  return;
+ }
+
+ container.innerHTML = "";
+ cart.forEach((item,index)=>{
+  const line = document.createElement("div");
+  line.className = "cart-line";
+
+  const name = document.createElement("span");
+  name.textContent = item.name + " × " + item.quantity;
+
+  const price = document.createElement("strong");
+  price.textContent = (item.price*item.quantity).toLocaleString("fr-FR")+" XOF";
+
+  const remove = document.createElement("button");
+  remove.className = "secondary";
+  remove.textContent = "Retirer";
+  remove.onclick = ()=>{
+   cart.splice(index,1);
+   updateCart();
+  };
+
+  line.append(name,price,remove);
+  container.appendChild(line);
+ });
+}
+
+function checkout(){
+ if(cart.length === 0){
+  alert("Votre panier est vide.");
+  return;
+ }
+ alert("Votre panier est prêt. Le paiement en ligne n'est pas encore activé.");
+}
+
+function filterCategory(category){
+ const products = document.querySelectorAll(".product");
+ let visible = 0;
+
+ products.forEach(product=>{
+  const match = category === "Tous" || product.dataset.category === category;
+  product.classList.toggle("hidden",!match);
+  if(match) visible++;
+ });
+
+ document.getElementById("resultCount").textContent = "Résultats : "+visible;
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function searchProducts(){
+ const query = document.getElementById("searchInput").value.toLowerCase().trim();
+ const products = document.querySelectorAll(".product");
+ let visible = 0;
+
+ products.forEach(product=>{
+  const match = product.dataset.name.toLowerCase().includes(query);
+  product.classList.toggle("hidden",!match);
+  if(match) visible++;
+ });
+
+ document.getElementById("resultCount").textContent = "Résultats : "+visible;
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
 
 const firebaseConfig = {
  apiKey: "AIzaSyDyxKhBsT2aFog1kAFAmcwMloQGnK6rz6Q",
@@ -632,112 +365,94 @@ const firebaseConfig = {
  measurementId: "G-VF4HY0R22H"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+let auth = null;
+let firebaseReady = false;
 
-let cart = 0;
+import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")
+.then(async ({initializeApp})=>{
+ const app = initializeApp(firebaseConfig);
+ const authModule = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+ auth = authModule.getAuth(app);
+ firebaseReady = true;
 
-window.goTo = function(id){
- document.getElementById(id).scrollIntoView({
-  behavior:"smooth"
+ authModule.onAuthStateChanged(auth,user=>{
+  const form = document.getElementById("accountForm");
+  const connected = document.getElementById("accountConnected");
+
+  if(user){
+   form.classList.add("hidden");
+   connected.classList.remove("hidden");
+   document.getElementById("connectedEmail").textContent = user.email;
+   document.getElementById("settingsStatus").textContent = "Statut : connecté";
+  }else{
+   form.classList.remove("hidden");
+   connected.classList.add("hidden");
+   document.getElementById("settingsStatus").textContent = "Statut : non connecté";
+  }
  });
-};
-
-window.addToCart = function(){
- cart++;
- document.getElementById("cartCount").textContent = cart;
- document.getElementById("cartItems").textContent =
- "Le téléphone milliardaire × " + cart;
- document.getElementById("cartTotal").textContent =
- (3500 * cart).toLocaleString("fr-FR");
-};
-
-window.checkout = function(){
- if(cart === 0){
-  alert("Votre panier est vide.");
-  return;
- }
- alert("Votre panier est prêt. Le paiement en ligne n'est pas encore activé.");
-};
-
-window.searchProducts = function(){
- const query = document.getElementById("searchInput")
- .value.toLowerCase().trim();
-
- const product = document.querySelector(".product");
- const text = product.textContent.toLowerCase();
- const found = text.includes(query) || query === "";
-
- product.style.display = found ? "flex" : "none";
- document.getElementById("resultCount").textContent =
- found ? "1" : "0";
-};
-
-window.filterCategory = function(category){
- const product = document.querySelector(".product");
- const found = category === "all" ||
- category === "Livres numériques";
-
- product.style.display = found ? "flex" : "none";
- document.getElementById("resultCount").textContent =
- found ? "1" : "0";
-};
-
-window.toggleLanguages = function(){
- const list = document.getElementById("languageList");
- list.hidden = !list.hidden;
-};
-
-window.registerAccount = async function(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- if(!email || password.length < 6){
-  alert("Entre une adresse e-mail et un mot de passe de 6 caractères minimum.");
-  return;
- }
-
- try{
-  await createUserWithEmailAndPassword(auth,email,password);
-  document.getElementById("accountStatus").textContent =
-   "Compte créé avec succès !";
- }catch(error){
-  alert("Erreur : " + error.message);
- }
-};
-
-window.loginAccount = async function(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- try{
-  await signInWithEmailAndPassword(auth,email,password);
-  document.getElementById("accountStatus").textContent =
-   "Connexion réussie !";
- }catch(error){
-  alert("Erreur : " + error.message);
- }
-};
-
-window.logoutAccount = async function(){
- try{
-  await signOut(auth);
-  document.getElementById("accountStatus").textContent =
-   "Vous êtes déconnecté.";
- }catch(error){
-  alert(error.message);
- }
-};
-
-onAuthStateChanged(auth,user=>{
- if(user){
-  document.getElementById("accountStatus").textContent =
-   "Connecté : " + user.email;
- }
+})
+.catch(error=>{
+ console.error("Firebase :",error);
+ document.getElementById("accountMessage").textContent =
+ "Connexion au service de compte impossible pour le moment.";
 });
 
-console.log("GLOBISHOP Firebase initialisé");
+async function registerUser(){
+ const name = document.getElementById("userName").value.trim();
+ const email = document.getElementById("userEmail").value.trim();
+ const password = document.getElementById("userPassword").value;
+
+ if(!name || !email || !password){
+  alert("Remplis tous les champs.");
+  return;
+ }
+ if(password.length < 6){
+  alert("Le mot de passe doit contenir au moins 6 caractères.");
+  return;
+ }
+ if(!firebaseReady){
+  alert("Le service de compte n'est pas encore prêt.");
+  return;
+ }
+
+ try{
+  const module = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+  await module.createUserWithEmailAndPassword(auth,email,password);
+  document.getElementById("accountMessage").textContent = "Compte créé avec succès.";
+ }catch(error){
+  alert("Erreur : "+error.message);
+ }
+}
+
+async function loginUser(){
+ const email = document.getElementById("userEmail").value.trim();
+ const password = document.getElementById("userPassword").value;
+
+ if(!email || !password){
+  alert("Entre ton e-mail et ton mot de passe.");
+  return;
+ }
+ if(!firebaseReady){
+  alert("Le service de compte n'est pas encore prêt.");
+  return;
+ }
+
+ try{
+  const module = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+  await module.signInWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  alert("Erreur : "+error.message);
+ }
+}
+
+async function logoutUser(){
+ if(!auth) return;
+ const module = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+ await module.signOut(auth);
+}
+
+updateCart();
 </script>
+
 </body>
 </html>
