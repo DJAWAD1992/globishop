@@ -1,225 +1,382 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GLOBISHOP International</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GloBishop - Votre boutique en ligne</title>
+
 <style>
-:root{--n:#0a2a78;--nd:#071d57;--y:#ffd400;--b:#1f5fd6;--bg:#f3f7ff;--ink:#0d1b3d;--mut:#5b6a8c;--line:#d6e0f5}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
-input,select,textarea,button{font:inherit;color:inherit}
-a{color:inherit}
-.top{background:var(--n);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;line-height:1.05}
-.logo i{font-style:normal;font-size:34px;background:#0e47b8;border-radius:50%;width:46px;height:46px;display:grid;place-items:center}
-.logo b{font-size:20px;display:block}
-.logo small{color:var(--y);font-size:15px;font-weight:800}
-.sf{flex:1;min-width:180px;display:flex;border-radius:99px;overflow:hidden;background:#fff}
-.sf input{flex:1;border:0;padding:10px 14px;color:var(--ink);min-width:0;outline:0}
-.sf button{background:var(--y);border:0;padding:0 16px;cursor:pointer;font-size:18px}
-.ic{display:flex;gap:14px}
-.ic button{background:none;border:0;color:#fff;font-size:12px;font-weight:600;cursor:pointer;text-align:center;line-height:1.2}
-.ic span{display:block;font-size:22px}
-.sub{background:var(--nd);display:flex;gap:18px;align-items:center;overflow-x:auto;padding:0 14px;scrollbar-width:none;white-space:nowrap}
-.sub select{background:none;border:0;color:#fff;font-weight:600;padding:10px 0}
-.sub select option{color:#000}
-.sub a{color:#fff;text-decoration:none;font-weight:600;padding:12px 2px;border-bottom:3px solid transparent}
-.sub a.on{color:var(--y);border-color:var(--y)}
-.hero{background:radial-gradient(circle at 80% 40%,#2a74ff 0,var(--n) 60%);color:#fff;padding:36px 18px 56px;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden}
-.hero h1{margin:0;font-size:clamp(28px,6vw,44px);font-weight:600;line-height:1.1}
-.hero h1 b{display:block;color:var(--y);font-weight:800;font-size:clamp(40px,9vw,68px)}
-.hero p{margin:12px 0;max-width:420px;font-size:18px}
-.hero .g{font-size:clamp(90px,24vw,200px);line-height:1}
-.cta{display:inline-block;background:var(--y);color:var(--ink);border:0;border-radius:99px;padding:14px 26px;font-weight:800;cursor:pointer;text-decoration:none;margin-top:8px}
-section{padding:22px 14px}
-h2{margin:0 0 4px;font-size:26px;color:var(--n);font-weight:800}
-.sb{color:var(--mut);margin:0 0 12px}
-.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
-.cat{flex:none;width:92px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;font-size:12.5px;line-height:1.2;box-shadow:0 2px 6px rgba(10,42,120,.08)}
-.cat span{display:block;font-size:34px;margin-bottom:4px}
-.cat[aria-pressed=true]{outline:3px solid var(--y);background:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:block;width:100%}
-.ph{aspect-ratio:1;background:var(--bg);display:grid;place-items:center;font-size:54px;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ci{padding:9px 11px 12px}
-.pr{font-weight:800;font-size:17px;color:var(--b)}
-.ti{font-size:14px;margin:2px 0}
-.vi{font-size:13px;color:var(--mut)}
-.ex{font-size:11px;background:var(--y);border-radius:6px;padding:1px 6px;margin-left:6px;color:var(--ink)}
-.sell{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.about{background:linear-gradient(120deg,#e6efff,#cfe0ff);display:flex;gap:14px;align-items:center;justify-content:space-between}
-.about p{max-width:520px;font-size:17px}
-.about .g{font-size:90px}
-footer{background:var(--n);color:#fff;padding:20px 14px calc(18px + env(safe-area-inset-bottom,0px));text-align:center}
-.so{display:flex;gap:10px;justify-content:center;margin:12px 0}
-.so a{width:40px;height:40px;border-radius:50%;background:var(--b);display:grid;place-items:center;text-decoration:none;font-weight:800}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
-.ov.on{display:flex}
-.sh{background:#fff;width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
-.sh h3{margin:0 0 10px;font-size:20px;color:var(--n)}
-label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
-.sh input,.sh select,.sh textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
-.btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--n);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;margin-top:12px;cursor:pointer}
-.btn.y{background:var(--y);color:var(--ink)}
-.btn.l{background:none;color:var(--mut);font-weight:400;margin-top:4px}
-.big{aspect-ratio:4/3;border-radius:12px;margin-bottom:10px}
-.msg{color:#b3261e;font-size:14px;min-height:20px;margin-top:8px}
-.empty{text-align:center;color:var(--mut);padding:30px 10px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f6fa;
+  color: #222;
+}
+
+header {
+  background: #102a43;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #ffc857;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #102a43, #247ba0);
+  color: white;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #ffc857;
+  color: #102a43;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  padding: 45px 7%;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 30px;
+}
+
+.search {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto 30px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.product {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000012;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.product img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.product h3 {
+  margin: 15px 5px 8px;
+}
+
+.price {
+  color: #087f5b;
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.product button {
+  margin: 4px;
+}
+
+.cart {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  gap: 10px;
+}
+
+.cart-total {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 20px 0;
+  text-align: right;
+}
+
+footer {
+  background: #102a43;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+}
+
+footer p {
+  margin: 8px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+  header {
+    justify-content: center;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="top">
-<div class="logo"><i>🌍</i><div><b>GLOBISHOP</b><small>International</small></div></div>
-<form class="sf" id="sf"><input id="q" type="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit"><button aria-label="Rechercher">🔍</button></form>
-<div class="ic">
-<button id="bCart"><span>🛒</span>Panier (<b id="cn">0</b>)</button>
-<button id="bAcc"><span>👤</span>Compte</button>
-<button id="bSet"><span>⚙️</span>Paramètres</button>
-</div>
-</div>
-<nav class="sub">
-<select aria-label="Langue"><option>🇫🇷 Français</option></select>
-<select aria-label="Devise"><option>XOF</option></select>
-<a class="on" href="#">Accueil</a><a href="#cats">Catégories</a><a href="#produits">Produits</a><a href="#apropos">À propos</a>
-</nav>
 
-<div class="hero">
-<div>
-<h1>Bienvenue sur<b>GLOBISHOP</b></h1>
-<p><b>Achetez et vendez partout dans le monde.</b><br>Découvrez des produits de vendeurs du monde entier.</p>
-<a class="cta" href="#produits">🛒 Commencer maintenant →</a>
-</div>
-<div id="globe" aria-hidden="true"></div>
+<header>
+  <div class="logo">GloBishop 🛍️</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#panier">Panier 🛒</a>
+  </nav>
+</header>
 
-<section id="cats">
-<h2>🌐 Nos catégories</h2>
-<p class="sb">Produits physiques et numériques autorisés. Fais défiler horizontalement pour tout voir.</p>
-<div class="cats" id="cats2"></div>
+<section class="hero" id="accueil">
+  <h1>Bienvenue chez GloBishop</h1>
+  <p>Découvrez les meilleurs produits au meilleur prix !</p>
+  <a href="#boutique" class="btn">Découvrir la boutique</a>
 </section>
 
-<section id="produits">
-<div class="sell"><h2>Produits</h2><button class="cta" id="sell" style="margin:0">+ Vendre un article</button></div>
-<div class="grid" id="grid"></div>
-<div class="empty" id="empty" hidden>Aucun article dans cette catégorie pour le moment.</div>
+<section class="container" id="boutique">
+  <h2>Nos produits</h2>
+
+  <input
+    type="text"
+    class="search"
+    id="search"
+    placeholder="Rechercher un produit..."
+  >
+
+  <div class="products" id="products"></div>
 </section>
 
-<section class="about" id="apropos">
-<div>
-<h2>ℹ️ À propos de GLOBISHOP</h2>
-<p><b>GLOBISHOP</b> est une marketplace internationale destinée à rapprocher acheteurs et vendeurs du monde entier. Notre objectif est de faciliter la découverte et la vente de produits physiques et numériques autorisés.</p>
-</div>
-<div class="g" aria-hidden="true">🌍</div>
+<section class="container" id="panier">
+  <h2>Mon panier 🛒</h2>
+  <div class="cart">
+    <div id="cart-items">Votre panier est vide.</div>
+    <div class="cart-total" id="total">Total : 0 FCFA</div>
+    <button class="btn" onclick="checkout()">
+      Commander sur WhatsApp
+    </button>
+  </div>
 </section>
 
 <footer>
-<div class="logo" style="justify-content:center"><i>🌍</i><div style="text-align:left"><b>GLOBISHOP</b><small>International</small></div></div>
-<div class="so">
-<a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="WhatsApp">✆</a><a href="#" aria-label="Telegram">✈</a><a href="#" aria-label="Email">✉</a>
-</div>
-<div>© GLOBISHOP — Marketplace internationale<br>Achetez et vendez dans le monde entier.</div>
-<div style="margin-top:12px;opacity:.8">GLOBISHOP — Tous droits réservés.</div>
+  <h2>GloBishop</h2>
+  <p>Votre satisfaction, notre priorité.</p>
+  <p>© 2026 GloBishop - Tous droits réservés</p>
 </footer>
 
-<div class="ov" id="ovSell"><div class="sh" role="dialog" aria-label="Publier un article">
-<h3>Publier un article</h3>
-<label for="fT">Nom de l’article</label><input id="fT" maxlength="60">
-<label for="fP">Prix (XOF)</label><input id="fP" type="number" inputmode="numeric" min="0">
-<label for="fC">Catégorie</label><select id="fC"></select>
-<label for="fV">Pays / ville</label><input id="fV" maxlength="40" placeholder="Lomé, Togo">
-<label for="fW">Numéro WhatsApp (avec indicatif)</label><input id="fW" type="tel" inputmode="tel" placeholder="228 90 00 00 00">
-<label for="fD">Description</label><textarea id="fD" rows="3" maxlength="300"></textarea>
-<label for="fF">Photo</label><input id="fF" type="file" accept="image/*">
-<div class="msg" id="fM"></div>
-<button class="btn y" id="fOk">Publier</button>
-<button class="btn l" id="fNo">Annuler</button>
-</div></div>
-<div class="ov" id="ovDet"><div class="sh" id="det" role="dialog" aria-label="Détail"></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(function(){
-var box=document.getElementById("globe");if(!box||!window.THREE)return;
-var W=box.clientWidth,H=box.clientHeight,sc=new THREE.Scene();
-var cam=new THREE.PerspectiveCamera(40,W/H,.1,100);cam.position.z=3.4;
-var r=new THREE.WebGLRenderer({alpha:true,antialias:true});
-r.setPixelRatio(Math.min(window.devicePixelRatio,2));r.setSize(W,H);box.appendChild(r.domElement);
-sc.add(new THREE.AmbientLight(0xffffff,.55));
-var sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(3,2,4);sc.add(sun);
-var mat=new THREE.MeshPhongMaterial({color:0x1f6bff,emissive:0x0a2a78,shininess:30});
-var globe=new THREE.Mesh(new THREE.SphereGeometry(1,48,48),mat);sc.add(globe);
-globe.add(new THREE.Mesh(new THREE.SphereGeometry(1.01,24,16),new THREE.MeshBasicMaterial({color:0x9ec5ff,wireframe:true,transparent:true,opacity:.22})));
-var glow=new THREE.Mesh(new THREE.SphereGeometry(1.18,48,48),new THREE.MeshBasicMaterial({color:0x4aa3ff,transparent:true,opacity:.18,side:THREE.BackSide}));sc.add(glow);
-var ring=new THREE.Mesh(new THREE.TorusGeometry(1.45,.025,16,100),new THREE.MeshBasicMaterial({color:0xffd400}));ring.rotation.x=1.2;ring.rotation.y=.3;sc.add(ring);
-new THREE.TextureLoader().load("img/terre.jpg",function(t){mat.map=t;mat.color.set(0xffffff);mat.emissive.set(0x000000);mat.needsUpdate=true});
-var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function loop(){if(!still){globe.rotation.y+=.004;ring.rotation.z+=.003}r.render(sc,cam);requestAnimationFrame(loop)}loop();
-var cs=document.getElementById("cats2");
-cs.addEventListener("pointermove",function(e){var c=e.target.closest(".cat");if(!c)return;var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform="rotateY("+x*30+"deg) rotateX("+(-y*30)+"deg) scale(1.06)"});
-cs.addEventListener("pointerout",function(e){var c=e.target.closest(".cat");if(c)c.style.transform=""});
-})();
-</script>
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,addDoc,query,orderBy,limit,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* COLLE ICI TA CONFIG FIREBASE */
-var cfg={apiKey:"COLLE_ICI",authDomain:"",projectId:"",appId:""};
+// MODIFIE CES INFORMATIONS
+const whatsappNumber = "228XXXXXXXX";
 
-var CATS=[["Tous les produits","🌍"],["Livres numériques","📚"],["Formations","🎓"],["Mode et vêtements","👕"],["Électronique","📱"],["Maison et jardin","🏡"],["Alimentation","🍎"],["Beauté et soins","💄"],["Sports et loisirs","⚽"],["Auto et transport","🚗"],["Agriculture","🌱"],["Autres produits","🛍️"]];
-var EMO={};CATS.forEach(function(c){EMO[c[0]]=c[1]});
-var DEMO=[
-{id:"d1",titre:"Livre numérique : Le téléphone milliardaire",prix:3500,cat:"Livres numériques",ville:"Togo",tel:"",desc:"Livre numérique à télécharger.",ex:1},
-{id:"d2",titre:"Smartphone Android 128 Go",prix:65000,cat:"Électronique",ville:"Lomé, Togo",tel:"",desc:"Écran neuf, batterie en bon état.",ex:1},
-{id:"d3",titre:"Robe wax taille M",prix:8000,cat:"Mode et vêtements",ville:"Kara, Togo",tel:"",desc:"Tissu wax de qualité.",ex:1},
-{id:"d4",titre:"Sac de maïs 25 kg",prix:12000,cat:"Agriculture",ville:"Sokodé, Togo",tel:"",desc:"Maïs de la dernière récolte.",ex:1}];
-var items=[],cart=[],cat="Tous les produits",term="",db=null,photo="";
-var $=function(i){return document.getElementById(i)};
-function fmt(n){return Number(n).toLocaleString("fr-FR")+" XOF"}
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function ph(it,cls){var p=el("div","ph "+(cls||""));if(it.photo&&String(it.photo).indexOf("data:image/")===0){var im=el("img");im.alt=it.titre;im.src=it.photo;p.appendChild(im)}else p.textContent=EMO[it.cat]||"🛍️";return p}
-function list(){var r=items.length?items:DEMO;return r.filter(function(i){return(cat==="Tous les produits"||i.cat===cat)&&(!term||(i.titre+" "+i.desc+" "+i.ville).toLowerCase().indexOf(term)>-1)})}
-function render(){var g=$("grid");g.textContent="";var r=list();$("empty").hidden=r.length>0;
-r.forEach(function(it){var b=el("button","card");b.appendChild(ph(it));var c=el("div","ci");var p=el("div","pr",fmt(it.prix));if(it.ex)p.appendChild(el("span","ex","exemple"));c.appendChild(p);c.appendChild(el("div","ti",it.titre));c.appendChild(el("div","vi",it.ville||""));b.appendChild(c);b.onclick=function(){show(it)};g.appendChild(b)});$("cn").textContent=cart.length}
-function cats(){var c=$("cats2");c.textContent="";CATS.forEach(function(x){var b=el("button","cat");b.appendChild(el("span","",x[1]));b.appendChild(document.createTextNode(x[0]));b.setAttribute("aria-pressed",x[0]===cat);b.onclick=function(){cat=x[0];cats();render();$("produits").scrollIntoView()};c.appendChild(b)})}
-function open(){$("ovDet").classList.add("on")}
-function close(){$("ovDet").classList.remove("on")}
-function closeBtn(d){var x=el("button","btn l","Fermer");x.onclick=close;d.appendChild(x)}
-function info(t,x){var d=$("det");d.textContent="";d.appendChild(el("h3","",t));d.appendChild(el("p","",x));closeBtn(d);open()}
-function show(it){var d=$("det");d.textContent="";d.appendChild(ph(it,"big"));d.appendChild(el("div","pr",fmt(it.prix)));d.appendChild(el("h3","",it.titre));d.appendChild(el("div","vi",it.cat+(it.ville?" · "+it.ville:"")));if(it.desc)d.appendChild(el("p","",it.desc));
-var a=el("button","btn y","Ajouter au panier");a.onclick=function(){cart.push(it);render();close()};d.appendChild(a);
-var t=String(it.tel||"").replace(/\D/g,"");if(t.length===8)t="228"+t;
-if(t){var w=el("a","btn","Contacter le vendeur sur WhatsApp");w.href="https://wa.me/"+t;w.target="_blank";w.rel="noopener";d.appendChild(w)}
-closeBtn(d);open()}
-function showCart(){var d=$("det");d.textContent="";d.appendChild(el("h3","","Mon panier"));if(!cart.length)d.appendChild(el("p","","Ton panier est vide."));var tot=0;
-cart.forEach(function(it,i){tot+=it.prix;var r=el("div","vi",it.titre+" — "+fmt(it.prix));r.style.cssText="padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink)";var x=el("button","","  ✕");x.style.cssText="background:none;border:0;cursor:pointer";x.setAttribute("aria-label","Retirer");x.onclick=function(){cart.splice(i,1);render();showCart()};r.appendChild(x);d.appendChild(r)});
-if(cart.length)d.appendChild(el("h3","","Total : "+fmt(tot)));closeBtn(d);open()}
-function resize(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.6))};im.onerror=function(){cb("")};im.src=r.result};r.readAsDataURL(file)}
-function addLocal(doc){items.unshift(doc);try{localStorage.setItem("gs",JSON.stringify(items))}catch(e){}}
-async function publish(){var m=$("fM");m.textContent="";var t=$("fT").value.trim(),p=$("fP").value,w=$("fW").value.replace(/\D/g,"");
-if(!t||p===""||w.length<8){m.textContent="Renseigne le nom, le prix et un numéro WhatsApp valide.";return}
-var doc={titre:t,prix:Number(p),cat:$("fC").value,ville:$("fV").value.trim(),tel:w,desc:$("fD").value.trim(),photo:photo,t:Date.now()};
-var id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-try{if(db)await addDoc(collection(db,"articles"),doc);else{doc.id=id;addLocal(doc)}}
-catch(e){doc.id=id;addLocal(doc);m.textContent="Publié sur cet appareil seulement : la publication partagée est refusée.";render();return}
-$("ovSell").classList.remove("on");["fT","fP","fV","fW","fD","fF"].forEach(function(i){$(i).value=""});photo="";render()}
-$("fC").innerHTML=CATS.slice(1).map(function(c){return"<option>"+c[0]+"</option>"}).join("");
-$("sell").onclick=function(){$("ovSell").classList.add("on")};
-$("fNo").onclick=function(){$("ovSell").classList.remove("on")};
-$("fOk").onclick=publish;
-$("fF").onchange=function(e){var f=e.target.files[0];if(f)resize(f,function(d){photo=d})};
-$("sf").onsubmit=function(e){e.preventDefault();term=$("q").value.trim().toLowerCase();render();$("produits").scrollIntoView()};
-$("q").oninput=function(e){term=e.target.value.trim().toLowerCase();render()};
-$("bCart").onclick=showCart;
-$("bAcc").onclick=function(){info("Compte","Les comptes acheteur et vendeur arrivent bientôt.")};
-$("bSet").onclick=function(){info("Paramètres","Langue : Français. Devise : XOF (FCFA).")};
-["ovSell","ovDet"].forEach(function(i){$(i).onclick=function(e){if(e.target===this)this.classList.remove("on")}});
-try{var s=JSON.parse(localStorage.getItem("gs")||"[]");if(Array.isArray(s))items=s}catch(e){}
-cats();render();
-if(cfg.apiKey!=="COLLE_ICI"){try{db=getFirestore(initializeApp(cfg));onSnapshot(query(collection(db,"articles"),orderBy("t","desc"),limit(100)),function(sn){items=sn.docs.map(function(x){return Object.assign({id:x.id},x.data())});render()})}catch(e){db=null}}
+// PRODUITS DE LA BOUTIQUE
+const products = [
+  {
+    id: 1,
+    name: "Montre élégante",
+    price: 12000,
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+  },
+  {
+    id: 2,
+    name: "Chaussures tendance",
+    price: 18000,
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+  },
+  {
+    id: 3,
+    name: "Sac moderne",
+    price: 15000,
+    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"
+  },
+  {
+    id: 4,
+    name: "Casque audio",
+    price: 10000,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+  }
+];
+
+let cart = [];
+
+const formatPrice = price =>
+  price.toLocaleString("fr-FR") + " FCFA";
+
+// AFFICHER LES PRODUITS
+function displayProducts(list = products) {
+  const area = document.getElementById("products");
+  area.innerHTML = "";
+
+  if (!list.length) {
+    area.textContent = "Aucun produit trouvé.";
+    return;
+  }
+
+  list.forEach(product => {
+    area.innerHTML += `
+      <div class="product">
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p class="price">${formatPrice(product.price)}</p>
+        <button class="btn" onclick="addToCart(${product.id})">
+          Ajouter au panier
+        </button>
+      </div>
+    `;
+  });
+}
+
+// RECHERCHE
+document.getElementById("search").addEventListener("input", e => {
+  const value = e.target.value.toLowerCase();
+  const result = products.filter(p =>
+    p.name.toLowerCase().includes(value)
+  );
+  displayProducts(result);
+});
+
+// AJOUTER AU PANIER
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(p => p.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({...product, quantity: 1});
+  }
+
+  displayCart();
+}
+
+// AFFICHER LE PANIER
+function displayCart() {
+  const area = document.getElementById("cart-items");
+
+  if (!cart.length) {
+    area.textContent = "Votre panier est vide.";
+  } else {
+    area.innerHTML = "";
+
+    cart.forEach(item => {
+      area.innerHTML += `
+        <div class="cart-item">
+          <span>${item.name} x ${item.quantity}</span>
+          <span>${formatPrice(item.price * item.quantity)}</span>
+          <button onclick="removeItem(${item.id})">❌</button>
+        </div>
+      `;
+    });
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById("total").textContent =
+    "Total : " + formatPrice(total);
+}
+
+// SUPPRIMER UN PRODUIT
+function removeItem(id) {
+  cart = cart.filter(p => p.id !== id);
+  displayCart();
+}
+
+// COMMANDER SUR WHATSAPP
+function checkout() {
+  if (!cart.length) {
+    alert("Votre panier est vide !");
+    return;
+  }
+
+  if (!/^228\d{8}$/.test(whatsappNumber)) {
+    alert("Configure d'abord ton numéro WhatsApp dans le code.");
+    return;
+  }
+
+  let message = "Bonjour GloBishop ! Je souhaite commander :\n\n";
+
+  cart.forEach(item => {
+    message += `${item.name} x ${item.quantity} = ${
+      formatPrice(item.price * item.quantity)
+    }\n`;
+  });
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  message += `\nTotal : ${formatPrice(total)}`;
+
+  window.open(
+    "https://wa.me/" + whatsappNumber + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+displayProducts();
+displayCart();
+
 </script>
+
 </body>
 </html>
